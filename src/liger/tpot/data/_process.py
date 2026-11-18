@@ -100,10 +100,7 @@ def last_gen(indivs: pd.DataFrame) -> int:
 
 
 def gen_is_complete(indivs: pd.DataFrame, gen: int, pop_sizes: Sequence[int]) -> bool:
-    if gen > len(pop_sizes) - 1:
-        pop_size = pop_sizes[-1]
-    else:
-        pop_size = pop_sizes[gen]
+    pop_size = pop_sizes[min(gen, len(pop_sizes) - 1)]
     last_gen_mask = indivs[IndivCol.GEN] == gen
     finished_mask = indivs[IndivCol.COMP_TIME].notna()
     return (last_gen_mask & finished_mask).sum() >= pop_size
