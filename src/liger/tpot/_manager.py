@@ -30,6 +30,7 @@ from tpot import Population
 from tpot.search_spaces.base import SearchSpace
 import liger.config as cfg
 from . import _params as _p, data, paths
+from .search_space import SearchSpaceFactory, SearchSpaceContext
 # /// --- Prevents TPOTEstimator from causing pyright lag --- \\\
 if TYPE_CHECKING:
     class TPOTEstimator:
@@ -65,7 +66,7 @@ class TPOTManager:
     _x: NDArray | pd.DataFrame | spmatrix | None = field(default=None, init=False)
     y: ArrayLike | spmatrix | Callable[[], ArrayLike | spmatrix]
     _y: NDArray | pd.DataFrame | spmatrix | None = field(default=None, init=False)
-    search_space: str | SearchSpace | _p.SearchSpaceFactory
+    search_space: str | SearchSpace | SearchSpaceFactory
     _search_space: str | SearchSpace | None = field(default=None, init=False)
     classification: bool
     objectives: Iterable[_p.Objective]
@@ -314,7 +315,7 @@ class TPOTManager:
             return self.search_space
         if self._x is None:
             self._x = self._init_x()
-        return self.search_space(_p.SearchSpaceParams(
+        return self.search_space(SearchSpaceContext(
             n_classes=self._y_class_counts()[0].shape[0],
             n_samples=self._x.shape[0] // self._safe_cv(),
             n_features=self._x.shape[1],

@@ -19,7 +19,7 @@ from typing import Protocol, TypedDict
 from tpot.search_spaces.base import SearchSpace
 
 
-class SearchSpaceParams(TypedDict):
+class SearchSpaceContext(TypedDict):
     n_classes: int
     n_samples: int
     n_features: int
@@ -28,4 +28,4 @@ class SearchSpaceParams(TypedDict):
 
 
 class SearchSpaceFactory(Protocol):
-    def __call__(self, params: SearchSpaceParams) -> SearchSpace: ...
+    def __call__(self, context: SearchSpaceContext) -> SearchSpace: ...
