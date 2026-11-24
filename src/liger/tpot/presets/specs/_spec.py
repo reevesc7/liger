@@ -16,135 +16,174 @@
 
 
 from dataclasses import dataclass, fields, replace
+from enum import IntEnum, auto
 import inspect
 from types import MappingProxyType
-from typing import Any, Callable, ClassVar, Mapping, Self
+from typing import Any, ClassVar, Mapping, Self
 from ConfigSpace import ConfigurationSpace
 from ConfigSpace.conditions import InCondition
 from ConfigSpace.hyperparameters import (
     CategoricalHyperparameter,
     Constant,
     Hyperparameter,
+    OrdinalHyperparameter,
 )
 from tpot.search_spaces import nodes, pipelines, SearchSpace
-from liger.tpot.presets._derived import resolve_value
-from liger.tpot.presets._params import Param
 from liger.tpot.search_space import SearchSpaceContext
-from .typing import CHParam, DefT, DEFAULT
+from liger.tpot.presets._fields import (
+    Binding,
+    ComposedArg,
+    Default,
+    ValueWrapper,
+    DEFAULT,
+    as_field,
+)
 
 
-HParamParser = Callable[[dict[str, Any]], dict[str, Any]]
-ParamMap = MappingProxyType[str, inspect.Parameter]
-DefaultMap = Mapping[str, Callable[[ParamMap], Any]]
+CHParam = CategoricalHyperparameter | OrdinalHyperparameter | Constant
 
 
 @dataclass(frozen=True)
 class Activation:
     parent: str
     values: frozenset
-    inactive_value: Any | DefT = DEFAULT
+    inactive_value: Any | Default = DEFAULT
 
 
-def _passthrough_hp_parser(hparams: dict[str, Any]) -> dict[str, Any]:
-    return hparams
+def _unwrap(value: Any) -> Any:
+    return value.value if isinstance(value, ValueWrapper) else value
 
 
-def _choices(hp: CHParam) -> set:
-    if isinstance(hp, CategoricalHyperparameter):
-        return set(hp.choices)
-    if isinstance(hp, Constant):
-        return {hp.value}
-    return set(hp.sequence)
-
-
-def _conditional(
-    child: Hyperparameter,
-    parent: Hyperparameter,
-    activating: frozenset,
-    inactive_value: Any | DefT = DEFAULT,
-) -> list[Hyperparameter | InCondition]:
-    if not isinstance(parent, CHParam):
+def _choices(hparam: Hyperparameter) -> list:
+    if not isinstance(hparam, CHParam):
         raise TypeError("'parent' must be a categorical hyperparameter, "
-            f"got {type(parent).__name__!r}")
-    parent_choices = _choices(parent)
-    live_activating = activating & parent_choices
-    live_activating = [value for value in parent_choices if value in activating]
+            f"got {type(hparam).__name__!r}")
+    if isinstance(hparam, CategoricalHyperparameter):
+        return list(hparam.choices)
+    if isinstance(hparam, Constant):
+        return [hparam.value]
+    return list(hparam.sequence)
+
+
+class ActivationType(IntEnum):
+    NEVER = auto()
+    ALWAYS = auto()
+
+
+def _activation(
+    hparam: Hyperparameter,
+    activating: frozenset,
+) -> ActivationType | list[Any]:
+    choices = _choices(hparam)
+    live_activating = [choice for choice in choices if _unwrap(choice) in activating]
     if len(live_activating) == 0:
-        if inactive_value is DEFAULT:
-            return []
-        return [Constant(child.name, inactive_value)]
-    if len(live_activating) == len(parent_choices):
-        return [child]
-    return [child, InCondition(child, parent, live_activating)]
+        return ActivationType.NEVER
+    if len(live_activating) == len(choices):
+        return ActivationType.ALWAYS
+    return live_activating
+
+
+@dataclass(frozen=True)
+class SpecParser:
+    composed_args: tuple[ComposedArg, ...] = ()
+
+    def __call__(self, kwargs: Mapping[str, Any]) -> dict[str, Any]:
+        parsed = {key: _unwrap(value) for key, value in kwargs.items()}
+        for composed in self.composed_args:
+            active_keys = [key for key in composed.keys().values() if key in parsed]
+            if len(active_keys) == 0:
+                continue
+            if len(active_keys) != len(composed.tags):
+                raise ValueError(f"Key mismatch for {composed.name!r}: {active_keys}")
+            parts = {tag: parsed.pop(key) for tag, key in composed.keys().items()}
+            parsed[composed.name] = composed.combine(**parts)
+        return parsed
 
 
 @dataclass(frozen=True, kw_only=True)
 class Spec:
     estimator_cls: ClassVar[type]
     activations: ClassVar[Mapping[str, Activation]] = MappingProxyType({})
-    hparam_parser: ClassVar[HParamParser] = _passthrough_hp_parser
-    default_map: ClassVar[DefaultMap] = MappingProxyType({})
 
     def replace(self, **changes) -> Self:
         return replace(self, **changes)
 
-    def hyperparameters(self, context: SearchSpaceContext) -> dict[str, Hyperparameter]:
-        hparams = {}
-        for field in fields(self):
-            value = resolve_value(getattr(self, field.name), context)
-            if value is DEFAULT:
+    def _sig_default(self, name: str) -> Any:
+        return inspect.signature(self.estimator_cls).parameters[name].default
+
+    def _get_gating_hparam(
+        self,
+        name: str,
+        bindings: dict[str, Binding],
+    ) -> Hyperparameter:
+        binding = bindings.get(name)
+        if binding is None or len(binding.hparams) == 0:
+            return Constant(name, ValueWrapper(self._sig_default(name)))
+        if len(binding.hparams) == 1:
+            return binding.hparams[0]
+        raise TypeError(f"{name!r} is a composed argument "
+            "and cannot be used for gating")
+
+    def _get_gated_hparams(
+        self,
+        bindings: dict[str, Binding],
+    ) -> tuple[list[Hyperparameter], list[InCondition]]:
+        hparams: list[Hyperparameter] = []
+        conditions: list[InCondition] = []
+        for name, binding in bindings.items():
+            if len(binding.hparams) == 0:
                 continue
-            if isinstance(value, Param):
-                hparams[field.name] = value.bind(field.name, context)
-            else:
-                hparams[field.name] = Constant(field.name, value)
-        return hparams
+            activation = self.activations.get(name)
+            if activation is None:
+                hparams += binding.hparams
+                continue
+            parent_hparam = self._get_gating_hparam(activation.parent, bindings)
+            parent_activation = _activation(parent_hparam, activation.values)
+            if parent_activation is ActivationType.NEVER:
+                if activation.inactive_value is not DEFAULT:
+                    hparams.append(
+                        Constant(name, ValueWrapper(activation.inactive_value))
+                    )
+                continue
+            if parent_activation is not ActivationType.ALWAYS:
+                conditions += [
+                    InCondition(hparam, parent_hparam, parent_activation)
+                    for hparam in binding.hparams
+                ]
+            hparams += binding.hparams
+        return hparams, conditions
 
-    @classmethod
-    def _get_static_hparam_parser(cls) -> HParamParser:
-        parser = inspect.getattr_static(cls, "hparam_parser")
-        if isinstance(parser, staticmethod):
-            return parser.__func__
-        return parser
-
-    def _get_default(self, name: str, params: ParamMap) -> Any:
-        return self.default_map.get(name, lambda p: p[name].default)(params)
-
-    def bind_as_cfg_space(self, context: SearchSpaceContext) -> ConfigurationSpace:
-        hparams = self.hyperparameters(context)
-        children = {
-            name: hparams.pop(name)
-            for name in self.activations
-            if name in hparams
+    def _init_space_and_parser(
+        self,
+        context: SearchSpaceContext,
+    ) -> tuple[ConfigurationSpace, SpecParser]:
+        bindings = {
+            field.name: as_field(getattr(self, field.name)).bind(field.name, context)
+            for field in fields(self)
         }
-        components = list(hparams.values())
-        params = inspect.signature(self.estimator_cls).parameters
-        for name, child in children.items():
-            act = self.activations[name]
-            parent = hparams.get(act.parent)
-            if parent is None:
-                parent = Constant(act.parent, self._get_default(act.parent, params))
-            components += _conditional(child, parent, act.values, act.inactive_value)
+        hparams, conditions = self._get_gated_hparams(bindings)
         space = ConfigurationSpace()
-        space.add(components)
-        return space
+        space.add(*hparams, *conditions)
+        parser = SpecParser(tuple(
+            arg
+            for binding in bindings.values()
+            for arg in binding.composed_args
+        ))
+        return space, parser
 
-    def bind(self, context: SearchSpaceContext) -> nodes.EstimatorNode:
+    def build(self, context: SearchSpaceContext) -> nodes.EstimatorNode:
         est_param = inspect.signature(self.estimator_cls).parameters.get("estimator")
         if (
             est_param is not None
             and est_param.default is inspect.Parameter.empty
-            and "estimator" not in self.__dict__
+            and "estimator" not in {field.name for field in fields(self)}
         ):
             raise TypeError(f"{self.estimator_cls.__name__!r} may only wrap an "
                 f"estimator so cannot be a {nodes.EstimatorNode.__name__!r}")
-        return nodes.EstimatorNode(
-            self.estimator_cls,
-            self.bind_as_cfg_space(context),
-            self._get_static_hparam_parser(),
-        )
+        space, parser = self._init_space_and_parser(context)
+        return nodes.EstimatorNode(self.estimator_cls, space, parser)
 
-    def wrap_bind(
+    def wrap_build(
         self,
         inner_space: SearchSpace,
         context: SearchSpaceContext,
@@ -152,9 +191,5 @@ class Spec:
         if "estimator" not in inspect.signature(self.estimator_cls).parameters:
             raise TypeError(f"{self.estimator_cls.__name__!r} does not wrap an "
                 f"estimator so cannot be a {pipelines.WrapperPipeline.__name__!r}")
-        return pipelines.WrapperPipeline(
-            self.estimator_cls,
-            self.bind_as_cfg_space(context),
-            inner_space,
-            self._get_static_hparam_parser(),
-        )
+        space, parser = self._init_space_and_parser(context)
+        return pipelines.WrapperPipeline(self.estimator_cls, space, inner_space, parser)

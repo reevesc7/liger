@@ -15,30 +15,39 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from ._derived import (
-    # ContextValue,
+from ._fields import (
+    Field,
+    Composed,
+    Const,
+    Default,
     Derived,
-    # Extracted,
+    Searched,
+    DEFAULT,
     N_CLASSES,
     N_SAMPLES,
     N_FEATURES,
     N_JOBS,
     RANDOM_STATE,
+    searched_c,
+    searched_f,
+    searched_i,
 )
-from ._params import Param, CParam, FParam, IParam
 
 
 __all__ = [
-    # "ContextValue",
+    "Field",
+    "Composed",
+    "Const",
+    "Default",
     "Derived",
-    # "Extracted",
+    "Searched",
+    "DEFAULT",
     "N_CLASSES",
     "N_SAMPLES",
     "N_FEATURES",
     "N_JOBS",
     "RANDOM_STATE",
-    "Param",
-    "CParam",
-    "FParam",
-    "IParam",
+    "searched_c",
+    "searched_f",
+    "searched_i",
 ]
