@@ -30,7 +30,7 @@ from tpot import Population
 from tpot.search_spaces.base import SearchSpace
 import liger.config as cfg
 from . import _params as _p, data, paths
-from .search_space import SearchSpaceFactory, SearchSpaceContext
+from .spaces.context import SearchSpaceContext
 # /// --- Prevents TPOTEstimator from causing pyright lag --- \\\
 if TYPE_CHECKING:
     class TPOTEstimator:
@@ -56,6 +56,9 @@ warnings.filterwarnings(
         "empty or all-NA entries is deprecated."
     ),
 )
+
+
+SearchSpaceFactory = Callable[[SearchSpaceContext], SearchSpace]
 
 
 @dataclass(slots=True)

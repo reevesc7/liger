@@ -16,16 +16,35 @@
 
 
 from dataclasses import dataclass
-from sklearn.multioutput import (
-    MultiOutputRegressor,
-)
-from liger.tpot.presets import N_JOBS
-from ._spec import Spec
-from .typing import IExtract
+from typing import Any, Sequence
 
 
-@dataclass(frozen=True, kw_only=True)
-class MultiOutputRegressorSpec(Spec):
-    estimator_cls = MultiOutputRegressor
+@dataclass(frozen=True)
+class AsRange:
+    kind: type = tuple
 
-    n_jobs: IExtract = N_JOBS
+    def __call__(
+        self,
+        lo: float | int,
+        width: float | int,
+        hi_bound: float | int | None = None,
+    ) -> Sequence[float | int]:
+        if hi_bound is None:
+            hi_bound = float("inf")
+        return self.kind(lo, min(lo + width, hi_bound))
+
+
+@dataclass(frozen=True)
+class AsSequence:
+    kind: type
+
+    def __call__(self, **parts: Any) -> Sequence[Any]:
+        return self.kind(parts[sequence_tag(index)] for index in range(len(parts)))
+
+
+def as_dict(**kwargs: Any) -> dict[str, Any]:
+    return dict(kwargs)
+
+
+def sequence_tag(index: int) -> str:
+    return str(index)

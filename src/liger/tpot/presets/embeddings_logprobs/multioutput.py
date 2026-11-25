@@ -15,7 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.presets.specs import multioutput as specs
+from liger.tpot.specs import multioutput as specs
 
 
 MULTI_OUTPUT_REGRESSOR = specs.MultiOutputRegressorSpec()

@@ -17,13 +17,20 @@
 
 from dataclasses import dataclass
 from types import MappingProxyType
+from typing import Callable, Literal
 from sklearn.kernel_approximation import (
     Nystroem,
     RBFSampler,
 )
-from liger.tpot.presets import N_JOBS, RANDOM_STATE
-from ._spec import Activation, Spec
-from .typing import FField, IField, SField, IExtract, DefT, DEFAULT
+from liger.tpot.spaces import (
+    Activation,
+    Derived,
+    Field,
+    Spec,
+    DEFAULT,
+    N_JOBS,
+    RANDOM_STATE,
+)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -42,20 +49,20 @@ class NystroemSpec(Spec):
         "degree": Activation("kernel", frozenset({"poly", "polynomial"})),
     })
 
-    kernel: SField | DefT = DEFAULT
-    gamma: FField | None | DefT = DEFAULT
-    coef0: FField | None | DefT = DEFAULT
-    degree: FField | None | DefT = DEFAULT
-    # kernel_params excluded for simplicity
-    n_components: IField | DefT = DEFAULT
-    random_state: IExtract | None = RANDOM_STATE
-    n_jobs: IExtract | None = N_JOBS
+    kernel: Field | str | Callable = DEFAULT
+    gamma: Field | float | None = DEFAULT
+    coef0: Field | float | None = DEFAULT
+    degree: Field | float | None = DEFAULT
+    kernel_params: Field | dict | None = DEFAULT
+    n_components: Field | int = DEFAULT
+    random_state: Derived | int | None = RANDOM_STATE
+    n_jobs: Derived | int | None = N_JOBS
 
 
 @dataclass(frozen=True, kw_only=True)
 class RBFSamplerSpec(Spec):
     estimator_cls = RBFSampler
 
-    gamma: FField | SField | DefT = DEFAULT
-    n_components: IField | DefT = DEFAULT
-    random_state: IExtract | None = RANDOM_STATE
+    gamma: Field | float | Literal["scale"] = DEFAULT
+    n_components: Field | int = DEFAULT
+    random_state: Derived | int | None = RANDOM_STATE

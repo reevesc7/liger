@@ -16,38 +16,49 @@
 
 
 from dataclasses import dataclass
+from typing import Literal
+from numpy.typing import ArrayLike
 from sklearn.linear_model import (
     Lasso,
     LassoLars,
 )
-from liger.tpot.presets import RANDOM_STATE
-from ._spec import Spec
-from .typing import BField, FField, IField, SField, IExtract, DefT, DEFAULT
+from liger.tpot.spaces import (
+    Derived,
+    Field,
+    Spec,
+    DEFAULT,
+    RANDOM_STATE,
+)
 
 
 @dataclass(frozen=True, kw_only=True)
 class LassoSpec(Spec):
     estimator_cls = Lasso
 
-    alpha: FField | DefT = DEFAULT
-    fit_intercept: BField | DefT = DEFAULT
-    precompute: BField | DefT = DEFAULT
-    max_iter: IField | DefT = DEFAULT
-    tol: FField | DefT = DEFAULT
-    positive: BField | DefT = DEFAULT
-    random_state: IExtract | None = RANDOM_STATE
-    selection: SField | DefT = DEFAULT
+    alpha: Field | float = DEFAULT
+    fit_intercept: Field | bool = DEFAULT
+    precompute: Field | bool | ArrayLike = DEFAULT
+    copy_X: Field | bool = DEFAULT
+    max_iter: Field | int = DEFAULT
+    tol: Field | float = DEFAULT
+    warm_start: Field | bool = DEFAULT
+    positive: Field | bool = DEFAULT
+    random_state: Derived | int | None = RANDOM_STATE
+    selection: Field | str = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class LassoLarsSpec(Spec):
     estimator_cls = LassoLars
 
-    alpha: FField | DefT = DEFAULT
-    fit_intercept: BField | DefT = DEFAULT
-    precompute: BField | SField | DefT = DEFAULT
-    max_iter: IField | DefT = DEFAULT
-    eps: FField | DefT = DEFAULT
-    positive: BField | DefT = DEFAULT
-    jitter: FField | None | DefT = DEFAULT
-    random_state: IExtract | None = RANDOM_STATE
+    alpha: Field | float = DEFAULT
+    fit_intercept: Field | bool = DEFAULT
+    verbose: Field | bool | int = DEFAULT
+    precompute: Field | bool | Literal["auto"] = DEFAULT
+    max_iter: Field | int = DEFAULT
+    eps: Field | float = DEFAULT
+    copy_X: Field | bool = DEFAULT
+    fit_path: Field | bool = DEFAULT
+    positive: Field | bool = DEFAULT
+    jitter: Field | float | None = DEFAULT
+    random_state: Derived | int | None = RANDOM_STATE

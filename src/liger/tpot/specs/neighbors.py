@@ -16,11 +16,20 @@
 
 
 from dataclasses import dataclass
+from typing import Callable
 from types import MappingProxyType
-from sklearn.neighbors import KNeighborsRegressor
-from liger.tpot.presets import N_JOBS
-from ._spec import Activation, Spec
-from .typing import FField, IField, SField, IExtract, DefT, DEFAULT
+from sklearn.metrics import DistanceMetric
+from sklearn.neighbors import (
+    KNeighborsRegressor,
+)
+from liger.tpot.spaces import (
+    Activation,
+    Derived,
+    Field,
+    Spec,
+    DEFAULT,
+    N_JOBS,
+)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -35,9 +44,11 @@ class KNeighborsRegressorSpec(Spec):
         "p": Activation("metric", frozenset({"minkowski"})),
     })
 
-    n_neighbors: IField | DefT = DEFAULT
-    weights: SField | None | DefT = DEFAULT
-    algorithm: SField | DefT = DEFAULT
-    p: FField | IField | DefT = DEFAULT
-    metric: SField | DefT = DEFAULT
-    n_jobs: IExtract = N_JOBS
+    n_neighbors: Field | int = DEFAULT
+    weights: Field | str | None = DEFAULT
+    algorithm: Field | str = DEFAULT
+    leaf_size: Field | int = DEFAULT
+    p: Field | float | int = DEFAULT
+    metric: Field | str | DistanceMetric | Callable = DEFAULT
+    metric_params: Field | dict | None = DEFAULT
+    n_jobs: Derived | int = N_JOBS

@@ -17,14 +17,21 @@
 
 from dataclasses import dataclass
 from types import MappingProxyType
+from typing import Callable, Literal
+from numpy.typing import ArrayLike
 from sklearn.decomposition import (
     FastICA,
     PCA,
     TruncatedSVD,
 )
-from liger.tpot.presets import RANDOM_STATE
-from ._spec import Activation, Spec
-from .typing import BField, FField, IField, SField, IExtract, DefT, DEFAULT
+from liger.tpot.spaces import (
+    Activation,
+    Derived,
+    Field,
+    Spec,
+    DEFAULT,
+    RANDOM_STATE,
+)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -38,16 +45,16 @@ class FastICASpec(Spec):
         })),
     })
 
-    n_components: IField | None | DefT = DEFAULT
-    algorithm: SField | DefT = DEFAULT
-    whiten: BField | SField | DefT = DEFAULT
-    fun: SField | DefT = DEFAULT
-    # fun_args excluded for simplicity
-    max_iter: IField | DefT = DEFAULT
-    tol: FField | DefT = DEFAULT
-    # w_init excluded for simplicity
-    whiten_solver: SField | DefT = DEFAULT
-    random_state: IExtract | None = RANDOM_STATE
+    n_components: Field | int | None = DEFAULT
+    algorithm: Field | str = DEFAULT
+    whiten: Field | str = DEFAULT
+    fun: Field | Callable | str = DEFAULT
+    fun_args: Field | dict | None = DEFAULT
+    max_iter: Field | int = DEFAULT
+    tol: Field | int = DEFAULT
+    w_init: Field | ArrayLike | None = DEFAULT
+    whiten_solver: Field | str = DEFAULT
+    random_state: Derived | int | None = RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -62,14 +69,15 @@ class PCASpec(Spec):
         })),
     })
 
-    n_components: IField | FField | SField | None | DefT = DEFAULT
-    whiten: BField | DefT = DEFAULT
-    svd_solver: SField | DefT = DEFAULT
-    tol: FField | DefT = DEFAULT
-    iterated_power: IField | SField | DefT = DEFAULT
-    n_oversamples: IField | DefT = DEFAULT
-    power_iteration_normalizer: SField | DefT = DEFAULT
-    random_state: IExtract | None = RANDOM_STATE
+    n_components: Field | int | float | Literal["mle"] | None = DEFAULT
+    copy: Field | bool = DEFAULT
+    whiten: Field | bool = DEFAULT
+    svd_solver: Field | str = DEFAULT
+    tol: Field | float = DEFAULT
+    iterated_power: Field | int | Literal["auto"] = DEFAULT
+    n_oversamples: Field | int = DEFAULT
+    power_iteration_normalizer: Field | str = DEFAULT
+    random_state: Derived | int | None = RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -84,10 +92,10 @@ class TruncatedSVDSpec(Spec):
         "tol": Activation("svd_solver", frozenset({"arpack"})),
     })
 
-    n_components: IField | DefT = DEFAULT
-    algorithm: SField | DefT = DEFAULT
-    n_iter: IField | DefT = DEFAULT
-    n_oversamples: IField | DefT = DEFAULT
-    power_iteration_normalizer: SField | DefT = DEFAULT
-    random_state: IExtract | None = RANDOM_STATE
-    tol: FField | DefT = DEFAULT
+    n_components: Field | int = DEFAULT
+    algorithm: Field | str = DEFAULT
+    n_iter: Field | int = DEFAULT
+    n_oversamples: Field | int = DEFAULT
+    power_iteration_normalizer: Field | str = DEFAULT
+    random_state: Derived | int | None = RANDOM_STATE
+    tol: Field | float = DEFAULT

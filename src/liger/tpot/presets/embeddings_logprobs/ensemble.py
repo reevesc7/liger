@@ -15,14 +15,18 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.presets._params import CParam, FParam, IParam
-from liger.tpot.presets.specs import ensemble as specs
+from liger.tpot.specs import ensemble as specs
+from liger.tpot.spaces import (
+    searched_c,
+    searched_f,
+    searched_i,
+)
 
 
 BAGGING_REGRESSOR = specs.BaggingRegressorSpec(
-    n_estimators=IParam((3, 100)),
-    max_samples=FParam((0.1, 1.0)),
-    max_features=FParam((0.1, 1.0)),
-    bootstrap=CParam((True, False)),
-    bootstrap_features=CParam((True, False)),
+    n_estimators=searched_i((3, 100)),
+    max_samples=searched_f((0.1, 1.0)),
+    max_features=searched_f((0.1, 1.0)),
+    bootstrap=searched_c((True, False)),
+    bootstrap_features=searched_c((True, False)),
 )

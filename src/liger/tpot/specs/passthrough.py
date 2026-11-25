@@ -15,27 +15,11 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-# from ._context_dependents import Derived, Extracted, NJobs, RState, N_JOBS, RANDOM_STATE
-# from ._param import Param, CParam, FParam, IParam
-# from ._spec import Spec, BField, FField, IField, SField, DefT, DEFAULT
+from dataclasses import dataclass
+from liger.sklearn import LgPassthrough
+from liger.tpot.spaces import Spec
 
 
-# __all__ = [
-#     # "Derived",
-#     # "Extracted",
-#     # "NJobs",
-#     # "RState",
-#     # "N_JOBS",
-#     # "RANDOM_STATE",
-#     # "Param",
-#     # "CParam",
-#     # "FParam",
-#     # "IParam",
-#     "Spec",
-#     "BField",
-#     "FField",
-#     "IField",
-#     "SField",
-#     "DefT",
-#     "DEFAULT",
-# ]
+@dataclass(frozen=True, kw_only=True)
+class LgPassthroughSpec(Spec):
+    estimator_cls = LgPassthrough

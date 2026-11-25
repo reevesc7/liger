@@ -15,22 +15,28 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.presets import CParam, FParam, IParam, Derived, N_FEATURES
-from liger.tpot.presets.specs import decomposition as specs
+from liger.tpot.specs import decomposition as specs
+from liger.tpot.spaces import (
+    Derived,
+    searched_c,
+    searched_f,
+    searched_i,
+    N_FEATURES,
+)
 
 
 FAST_ICA = specs.FastICASpec(
-    n_components=IParam((1, N_FEATURES)),
-    algorithm=CParam(("parallel", "deflation")),
+    n_components=searched_i((1, N_FEATURES)),
+    algorithm=searched_c(("parallel", "deflation")),
 )
 
 PCA = specs.PCASpec(
-    n_components=FParam((0.5, 0.999)),
+    n_components=searched_f((0.5, 0.999)),
 )
 
 TRUNCATED_SVD = specs.TruncatedSVDSpec(
-    n_components=IParam((1, Derived(lambda c: min(200, c["n_features"])))),
-    algorithm=CParam(("arpack", "randomized")),
-    n_iter=IParam((2, 8)),
-    n_oversamples=IParam((1, 30)),
+    n_components=searched_i((1, Derived(lambda c: min(200, c["n_features"])))),
+    algorithm=searched_c(("arpack", "randomized")),
+    n_iter=searched_i((2, 8)),
+    n_oversamples=searched_i((1, 30)),
 )

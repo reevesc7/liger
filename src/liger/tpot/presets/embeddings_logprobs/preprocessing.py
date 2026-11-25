@@ -15,8 +15,13 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.presets import CParam, FParam, IParam, Derived
-from liger.tpot.presets.specs import preprocessing as specs
+from liger.tpot.specs import preprocessing as specs
+from liger.tpot.spaces import (
+    Derived,
+    searched_c,
+    searched_f,
+    searched_i,
+)
 
 
 BINARIZER = specs.BinarizerSpec()
@@ -26,19 +31,18 @@ MAX_ABS_SCALER = specs.MaxAbsScalerSpec()
 MIN_MAX_SCALER = specs.MinMaxScalerSpec()
 
 NORMALIZER = specs.NormalizerSpec(
-    norm=CParam(items=("l1", "l2", "max")),
+    norm=searched_c(("l1", "l2", "max")),
 )
 
 POWER_TRANSFORMER = specs.PowerTransformerSpec()
 
 QUANTILE_TRANSFORMER = specs.QuantileTransformerSpec(
-    n_quantiles=IParam((10, Derived(lambda c: c["n_samples"]))),
-    output_distribution=CParam(("uniform", "normal")),
+    n_quantiles=searched_i((10, Derived(lambda c: c["n_samples"]))),
+    output_distribution=searched_c(("uniform", "normal")),
 )
 
 ROBUST_SCALER = specs.RobustScalerSpec(
-    q_min=FParam((0.001, 0.3)),
-    q_max=FParam((0.7, 0.999)),
+    quantile_range=(searched_f((0.001, 0.3)), searched_f((0.7, 0.999))),
 )
 
 STANDARD_SCALER = specs.StandarScalerSpec()

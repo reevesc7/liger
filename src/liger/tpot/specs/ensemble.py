@@ -20,9 +20,15 @@ from types import MappingProxyType
 from sklearn.ensemble import (
     BaggingRegressor,
 )
-from liger.tpot.presets import N_JOBS, RANDOM_STATE
-from ._spec import Activation, Spec
-from .typing import BField, FField, IField, IExtract, DefT, DEFAULT
+from liger.tpot.spaces import (
+    Activation,
+    Derived,
+    Field,
+    Spec,
+    DEFAULT,
+    N_JOBS,
+    RANDOM_STATE,
+)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -32,11 +38,12 @@ class BaggingRegressorSpec(Spec):
         "oob_score": Activation("bootstrap", frozenset({True})),
     })
 
-    n_estimators: IField | DefT = DEFAULT
-    max_samples: FField | IField | None | DefT = DEFAULT
-    max_features: FField | IField | DefT = DEFAULT
-    bootstrap: BField | DefT = DEFAULT
-    bootstrap_features: BField | DefT = DEFAULT
-    oob_score: BField | DefT = DEFAULT
-    n_jobs: IExtract = N_JOBS
-    random_state: IExtract | None = RANDOM_STATE
+    n_estimators: Field | int = DEFAULT
+    max_samples: Field | float | int | None = DEFAULT
+    max_features: Field | float | int = DEFAULT
+    bootstrap: Field | bool = DEFAULT
+    bootstrap_features: Field | bool = DEFAULT
+    oob_score: Field | bool = DEFAULT
+    warm_start: Field | bool = DEFAULT
+    n_jobs: Derived | int = N_JOBS
+    random_state: Derived | int | None = RANDOM_STATE

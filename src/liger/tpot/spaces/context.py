@@ -15,31 +15,12 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from enum import StrEnum
-from typing import Literal
-from ConfigSpace.hyperparameters import (
-    CategoricalHyperparameter,
-    Constant,
-    OrdinalHyperparameter,
-)
-from liger.tpot.presets import CParam, FParam, IParam, Derived
+from typing import TypedDict
 
 
-CHParam = CategoricalHyperparameter | OrdinalHyperparameter | Constant
-
-
-BField = CParam | bool
-FField = FParam | float
-IField = IParam | int
-SField = CParam | str
-
-
-IExtract = Derived | int
-
-
-class _Default(StrEnum):
-    DEFAULT = "DEFAULT"
-
-
-DEFAULT = _Default.DEFAULT
-DefT = Literal[_Default.DEFAULT]
+class SearchSpaceContext(TypedDict):
+    n_classes: int
+    n_samples: int
+    n_features: int
+    random_state: int | None
+    n_jobs: int

@@ -16,10 +16,18 @@
 
 
 from dataclasses import dataclass
-from liger.sklearn import LgPassthrough
-from ._spec import Spec
+from sklearn.multioutput import (
+    MultiOutputRegressor,
+)
+from liger.tpot.spaces import (
+    Derived,
+    Spec,
+    N_JOBS,
+)
 
 
 @dataclass(frozen=True, kw_only=True)
-class LgPassthroughSpec(Spec):
-    estimator_cls = LgPassthrough
+class MultiOutputRegressorSpec(Spec):
+    estimator_cls = MultiOutputRegressor
+
+    n_jobs: Derived | int = N_JOBS

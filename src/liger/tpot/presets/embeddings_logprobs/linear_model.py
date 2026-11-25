@@ -15,17 +15,19 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.presets._params import FParam
-from liger.tpot.presets.specs import linear_model as specs
+from liger.tpot.specs import linear_model as specs
+from liger.tpot.spaces import (
+    searched_f,
+)
 
 
 LASSO = specs.LassoSpec(
-    alpha=FParam(bounds=(1.0e-4, 1.0), log=True),
+    alpha=searched_f((1.0e-4, 1.0), log=True),
     fit_intercept=True,
     tol=0.0001,
 )
 
 LASSO_LARS = specs.LassoLarsSpec(
-    alpha=FParam(bounds=(1.0e-4, 1.0), log=True),
-    eps=FParam(bounds=(1.0e-5, 1.0e-1), log=True),
+    alpha=searched_f((1.0e-4, 1.0), log=True),
+    eps=searched_f((1.0e-5, 1.0e-1), log=True),
 )
