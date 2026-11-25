@@ -17,19 +17,21 @@
 
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Any
-import numpy as np
+from typing import Callable, Literal, Protocol
+from numpy.typing import ArrayLike
 from sklearn.cluster import (
     FeatureAgglomeration,
 )
-from ._spec import Activation, Spec
-from .typing import BField, FField, IField, SField, DefT, DEFAULT
+from liger.tpot.spaces import (
+    Activation,
+    Field,
+    Spec,
+    DEFAULT,
+)
 
 
-def _feature_agglomeration_hp_parser(hparams: dict[str, Any]) -> dict[str, Any]:
-    parsed = dict(hparams)
-    parsed["pooling_func"] = getattr(np, parsed["pooling_func"])
-    return parsed
+class MemoryLike(Protocol):
+    def cache(*args, **kwargs): ...
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -40,12 +42,13 @@ class FeatureAgglomerationSpec(Spec):
         "metric": Activation("linkage", frozenset({"complete", "average", "single"})),
         "compute_full_tree": Activation("distance_threshold", frozenset({None})),
     })
-    hparam_parser = _feature_agglomeration_hp_parser
 
-    n_clusters: IField | None | DefT = DEFAULT
-    metric: SField | DefT = DEFAULT
-    # connectivity excluded for simplicity
-    compute_full_tree: BField | SField | DefT = DEFAULT
-    linkage: SField | DefT = DEFAULT
-    pooling_func: SField = "mean"
-    distance_threshold: FField | None | DefT = DEFAULT
+    n_clusters: Field | int | None = DEFAULT
+    metric: Field | str | Callable = DEFAULT
+    memory: Field | str | MemoryLike | None = DEFAULT
+    connectivity: Field | ArrayLike | Callable | None = DEFAULT
+    compute_full_tree: Field | bool | Literal["auto"] = DEFAULT
+    linkage: Field | str = DEFAULT
+    pooling_func: Field | Callable = DEFAULT
+    distance_threshold: Field | float | None = DEFAULT
+    compute_distances: Field | bool = DEFAULT

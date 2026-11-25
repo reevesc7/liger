@@ -15,17 +15,39 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from typing import Protocol, TypedDict
-from tpot.search_spaces.base import SearchSpace
+from ._vocab import (
+    DEFAULT,
+    N_CLASSES,
+    N_SAMPLES,
+    N_FEATURES,
+    N_JOBS,
+    RANDOM_STATE,
+    searched_c,
+    searched_f,
+    searched_i,
+)
+from .binding import Field
+from .context import SearchSpaceContext
+from .fields import Composed, Derived, Searched
+from .gating import Activation
+from .spec import Spec
 
 
-class SearchSpaceContext(TypedDict):
-    n_classes: int
-    n_samples: int
-    n_features: int
-    random_state: int | None
-    n_jobs: int
-
-
-class SearchSpaceFactory(Protocol):
-    def __call__(self, context: SearchSpaceContext) -> SearchSpace: ...
+__all__ = [
+    "DEFAULT",
+    "N_CLASSES",
+    "N_SAMPLES",
+    "N_FEATURES",
+    "N_JOBS",
+    "RANDOM_STATE",
+    "searched_c",
+    "searched_f",
+    "searched_i",
+    "Field",
+    "SearchSpaceContext",
+    "Composed",
+    "Derived",
+    "Searched",
+    "Activation",
+    "Spec",
+]

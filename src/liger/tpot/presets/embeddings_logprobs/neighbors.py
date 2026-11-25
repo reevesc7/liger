@@ -15,13 +15,16 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.presets import Derived
-from liger.tpot.presets._params import CParam, IParam
-from liger.tpot.presets.specs import neighbors as specs
+from liger.tpot.specs import neighbors as specs
+from liger.tpot.spaces import (
+    Derived,
+    searched_c,
+    searched_i,
+)
 
 
 K_NEIGHBORS_REGRESSOR = specs.KNeighborsRegressorSpec(
-    n_neighbors=IParam(bounds=(1, Derived(lambda p: min(100, p["n_samples"])))),
-    weights=CParam(items=("uniform", "distance")),
-    p=IParam(bounds=(1, 3)),
+    n_neighbors=searched_i((1, Derived(lambda p: min(100, p["n_samples"])))),
+    weights=searched_c(("uniform", "distance")),
+    p=searched_i((1, 3)),
 )
