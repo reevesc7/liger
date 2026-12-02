@@ -15,7 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from dataclasses import dataclass
+from dataclasses import dataclass, fields, is_dataclass, replace
 from typing import Any, Callable, Iterable, Mapping
 from ConfigSpace import Categorical
 from ConfigSpace.hyperparameters import Constant, Hyperparameter
@@ -41,7 +41,11 @@ class Composed:
             hparams += part_binding.hparams
             composed_args += part_binding.composed_args
             tags.append(tag)
-        composed_args.append(ComposedArg(name, tuple(tags), self.combine))
+        composed_args.append(ComposedArg(
+            name,
+            tuple(tags),
+            _resolve_composer(self.combine, context),
+        ))
         return Binding(tuple(hparams), tuple(composed_args))
 
 
@@ -99,6 +103,16 @@ def as_field(value: Any) -> Field:
             for index, el in enumerate(value)
         }, AsSequence(type(value)))
     return Const(value)
+
+
+def _resolve_composer(composer: Callable, context: SearchSpaceContext) -> Any:
+    if not is_dataclass(composer) or isinstance(composer, type):
+        return composer
+    replacements = {
+        field.name: _resolve(getattr(composer, field.name), context)
+        for field in fields(composer)
+    }
+    return replace(composer, **replacements)
 
 
 def _rebuild(original: Any, items: Iterable[Any]) -> Any:
