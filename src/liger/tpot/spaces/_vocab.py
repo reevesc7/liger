@@ -30,6 +30,10 @@ N_JOBS = Derived(lambda c: c["n_jobs"])
 RANDOM_STATE = Derived(lambda c: c["random_state"])
 
 
+def searched_b(**kwargs: Any) -> Searched:
+    return Searched(Categorical, items=(True, False), **kwargs)
+
+
 def searched_c(items: tuple[Any | Derived, ...], **kwargs: Any) -> Searched:
     return Searched(Categorical, items=items, **kwargs)
 
