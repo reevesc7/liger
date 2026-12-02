@@ -42,6 +42,14 @@ class AsSequence:
         return self.kind(parts[sequence_tag(index)] for index in range(len(parts)))
 
 
+@dataclass(frozen=True)
+class SearchedOrValue:
+    value: Any
+
+    def __call__(self, searched: Any, active: bool) -> Any:
+        return searched if active else self.value
+
+
 def as_dict(**kwargs: Any) -> dict[str, Any]:
     return dict(kwargs)
 
