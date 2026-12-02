@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from abc import ABC
 from dataclasses import dataclass, fields, replace
 import inspect
 from types import MappingProxyType
@@ -25,14 +26,14 @@ from tpot.search_spaces.nodes import EstimatorNode
 from tpot.search_spaces.pipelines import WrapperPipeline
 from .context import SearchSpaceContext
 from .fields import as_field
-from .gating import Activation, gate
+from .gating import Gate, gate
 from .parser import SpecParser
 
 
 @dataclass(frozen=True, kw_only=True)
-class Spec:
+class Spec(ABC):
     estimator_cls: ClassVar[type]
-    activations: ClassVar[Mapping[str, Activation]] = MappingProxyType({})
+    gates: ClassVar[Mapping[str, Gate]] = MappingProxyType({})
 
     def replace(self, **changes) -> Self:
         return replace(self, **changes)
@@ -46,7 +47,7 @@ class Spec:
             for field in fields(self)
         }
         hparams, conditions = gate(
-            self.activations,
+            self.gates,
             bindings,
             inspect.signature(self.estimator_cls).parameters,
         )
@@ -77,7 +78,9 @@ class Spec:
         context: SearchSpaceContext,
     ) -> WrapperPipeline:
         if "estimator" not in inspect.signature(self.estimator_cls).parameters:
-            raise TypeError(f"{self.estimator_cls.__name__!r} does not wrap an "
-                f"estimator so cannot be a {WrapperPipeline.__name__!r}")
+            raise TypeError(f"{self.estimator_cls.__name__!r} cannot wrap an estimator")
         space, parser = self.compile(context)
+        if space.get("estimator") is not None:
+            raise ValueError("An estimator was passed explicitly to "
+                f"{self.estimator_cls.__name__!r}, so it cannot wrap another")
         return WrapperPipeline(self.estimator_cls, space, inner_space, parser)
