@@ -25,6 +25,7 @@ from ConfigSpace.conditions import (
     AndConjunction,
     Condition,
     Conjunction,
+    EqualsCondition,
     InCondition,
     NotEqualsCondition,
     OrConjunction,
@@ -171,12 +172,12 @@ class Is(Rule):
         self,
         child: Hyperparameter,
         lookup: Callable[[str], Hyperparameter],
-    ) -> bool | InCondition:
+    ) -> bool | EqualsCondition:
         parent_hparam = lookup(self.parent)
         parent_matches = _choices_match(parent_hparam, {self.value})
         if isinstance(parent_matches, bool):
             return parent_matches
-        return InCondition(child, parent_hparam, parent_matches[0])
+        return EqualsCondition(child, parent_hparam, parent_matches[0])
 
     def parents(self) -> set[str]:
         return {self.parent}
