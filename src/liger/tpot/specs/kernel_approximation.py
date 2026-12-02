@@ -23,9 +23,10 @@ from sklearn.kernel_approximation import (
     RBFSampler,
 )
 from liger.tpot.spaces import (
-    Activation,
     Derived,
     Field,
+    Gate,
+    In,
     Spec,
     DEFAULT,
     N_JOBS,
@@ -37,16 +38,16 @@ from liger.tpot.spaces import (
 class NystroemSpec(Spec):
     estimator_cls = Nystroem
     activations = MappingProxyType({
-        "gamma": Activation("kernel", frozenset({
+        "gamma": Gate(In("kernel", frozenset({
             "rbf",
             "laplacian",
             "poly",
             "polynomial",
             "chi2",
             "sigmoid",
-        })),
-        "coef0": Activation("kernel", frozenset({"poly", "polynomial", "sigmoid"})),
-        "degree": Activation("kernel", frozenset({"poly", "polynomial"})),
+        }))),
+        "coef0": Gate(In("kernel", frozenset({"poly", "polynomial", "sigmoid"}))),
+        "degree": Gate(In("kernel", frozenset({"poly", "polynomial"}))),
     })
 
     kernel: Field | str | Callable = DEFAULT

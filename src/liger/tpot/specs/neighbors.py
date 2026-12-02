@@ -23,9 +23,10 @@ from sklearn.neighbors import (
     KNeighborsRegressor,
 )
 from liger.tpot.spaces import (
-    Activation,
     Derived,
     Field,
+    Gate,
+    In,
     Spec,
     DEFAULT,
     N_JOBS,
@@ -36,12 +37,12 @@ from liger.tpot.spaces import (
 class KNeighborsRegressorSpec(Spec):
     estimator_cls = KNeighborsRegressor
     activations = MappingProxyType({
-        "leaf_size": Activation("algorithm", frozenset({
+        "leaf_size": Gate(In("algorithm", frozenset({
             "auto",
             "ball_tree",
             "kd_tree",
-        })),
-        "p": Activation("metric", frozenset({"minkowski"})),
+        }))),
+        "p": Gate(In("metric", frozenset({"minkowski"}))),
     })
 
     n_neighbors: Field | int = DEFAULT

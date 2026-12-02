@@ -25,9 +25,10 @@ from sklearn.decomposition import (
     TruncatedSVD,
 )
 from liger.tpot.spaces import (
-    Activation,
     Derived,
     Field,
+    Gate,
+    In,
     Spec,
     DEFAULT,
     RANDOM_STATE,
@@ -38,11 +39,11 @@ from liger.tpot.spaces import (
 class FastICASpec(Spec):
     estimator_cls = FastICA
     activations = MappingProxyType({
-        "whiten_solver": Activation("whiten", frozenset({
+        "whiten_solver": Gate(In("whiten", frozenset({
             True,
             "arbitrary-variance",
             "unit-variance",
-        })),
+        }))),
     })
 
     n_components: Field | int | None = DEFAULT
@@ -61,12 +62,12 @@ class FastICASpec(Spec):
 class PCASpec(Spec):
     estimator_cls = PCA
     activations = MappingProxyType({
-        "tol": Activation("svd_solver", frozenset({"arpack"})),
-        "iterated_power": Activation("svd_solver", frozenset({"randomized"})),
-        "n_oversamples": Activation("svd_solver", frozenset({"randomized"})),
-        "power_iteration_normalizer": Activation("svd_solver", frozenset({
+        "tol": Gate(In("svd_solver", frozenset({"arpack"}))),
+        "iterated_power": Gate(In("svd_solver", frozenset({"randomized"}))),
+        "n_oversamples": Gate(In("svd_solver", frozenset({"randomized"}))),
+        "power_iteration_normalizer": Gate(In("svd_solver", frozenset({
             "randomized",
-        })),
+        }))),
     })
 
     n_components: Field | int | float | Literal["mle"] | None = DEFAULT
@@ -84,12 +85,12 @@ class PCASpec(Spec):
 class TruncatedSVDSpec(Spec):
     estimator_cls = TruncatedSVD
     activations = MappingProxyType({
-        "n_iter": Activation("svd_solver", frozenset({"randomized"})),
-        "n_oversamples": Activation("svd_solver", frozenset({"randomized"})),
-        "power_iteration_normalizer": Activation("svd_solver", frozenset({
+        "n_iter": Gate(In("svd_solver", frozenset({"randomized"}))),
+        "n_oversamples": Gate(In("svd_solver", frozenset({"randomized"}))),
+        "power_iteration_normalizer": Gate(In("svd_solver", frozenset({
             "randomized",
-        })),
-        "tol": Activation("svd_solver", frozenset({"arpack"})),
+        }))),
+        "tol": Gate(In("svd_solver", frozenset({"arpack"}))),
     })
 
     n_components: Field | int = DEFAULT

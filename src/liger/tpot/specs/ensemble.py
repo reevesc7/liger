@@ -21,9 +21,11 @@ from sklearn.ensemble import (
     BaggingRegressor,
 )
 from liger.tpot.spaces import (
-    Activation,
     Derived,
     Field,
+    Gate,
+    In,
+    Not,
     Spec,
     DEFAULT,
     N_JOBS,
@@ -35,7 +37,7 @@ from liger.tpot.spaces import (
 class BaggingRegressorSpec(Spec):
     estimator_cls = BaggingRegressor
     activations = MappingProxyType({
-        "oob_score": Activation("bootstrap", frozenset({True})),
+        "oob_score": Gate(In("bootstrap", frozenset({True}))),
     })
 
     n_estimators: Field | int = DEFAULT

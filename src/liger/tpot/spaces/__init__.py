@@ -30,7 +30,15 @@ from ._vocab import (
 from .binding import Field
 from .context import SearchSpaceContext
 from .fields import Composed, Derived, Searched
-from .gating import Activation
+from .gating import (
+    AllOf,
+    AnyOf,
+    Gate,
+    In,
+    Is,
+    IsInstance,
+    Not,
+)
 from .spec import Spec
 
 
@@ -50,6 +58,12 @@ __all__ = [
     "Composed",
     "Derived",
     "Searched",
-    "Activation",
+    "AllOf",
+    "AnyOf",
+    "Gate",
+    "In",
+    "Is",
+    "IsInstance",
+    "Not",
     "Spec",
 ]

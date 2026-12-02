@@ -17,30 +17,39 @@
 
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Callable, Literal, Protocol
+from typing import Any, Callable, Literal, Protocol
 from numpy.typing import ArrayLike
 from sklearn.cluster import (
     FeatureAgglomeration,
 )
 from liger.tpot.spaces import (
-    Activation,
     Field,
+    Gate,
+    In,
     Spec,
     DEFAULT,
 )
 
 
 class MemoryLike(Protocol):
-    def cache(*args, **kwargs): ...
+    def cache(
+        self,
+        func,
+        ignore,
+        verbose,
+        mmap_mode,
+        cache_validation_callback,
+        /,
+    ) -> Any: ...
 
 
 @dataclass(frozen=True, kw_only=True)
 class FeatureAgglomerationSpec(Spec):
     estimator_cls = FeatureAgglomeration
     activations = MappingProxyType({
-        "n_clusters": Activation("distance_threshold", frozenset({None}), None),
-        "metric": Activation("linkage", frozenset({"complete", "average", "single"})),
-        "compute_full_tree": Activation("distance_threshold", frozenset({None})),
+        "n_clusters": Gate(In("distance_threshold", frozenset({None})), None),
+        "metric": Gate(In("linkage", frozenset({"complete", "average", "single"}))),
+        "compute_full_tree": Gate(In("distance_threshold", frozenset({None}))),
     })
 
     n_clusters: Field | int | None = DEFAULT
