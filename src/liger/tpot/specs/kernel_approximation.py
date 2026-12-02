@@ -17,7 +17,7 @@
 
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Callable, Literal
+from typing import Callable
 from sklearn.kernel_approximation import (
     Nystroem,
     RBFSampler,
@@ -64,6 +64,6 @@ class NystroemSpec(Spec):
 class RBFSamplerSpec(Spec):
     estimator_cls = RBFSampler
 
-    gamma: Field | float | Literal["scale"] = DEFAULT
+    gamma: Field | float | str = DEFAULT
     n_components: Field | int = DEFAULT
     random_state: Derived | int | None = RANDOM_STATE

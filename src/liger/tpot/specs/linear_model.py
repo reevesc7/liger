@@ -16,7 +16,7 @@
 
 
 from dataclasses import dataclass
-from typing import Literal
+from typing import Any, Callable, Iterable, Protocol
 from numpy.typing import ArrayLike
 from sklearn.linear_model import (
     Lasso,
@@ -54,7 +54,7 @@ class LassoLarsSpec(Spec):
     alpha: Field | float = DEFAULT
     fit_intercept: Field | bool = DEFAULT
     verbose: Field | bool | int = DEFAULT
-    precompute: Field | bool | Literal["auto"] = DEFAULT
+    precompute: Field | bool | str | ArrayLike = DEFAULT
     max_iter: Field | int = DEFAULT
     eps: Field | float = DEFAULT
     copy_X: Field | bool = DEFAULT

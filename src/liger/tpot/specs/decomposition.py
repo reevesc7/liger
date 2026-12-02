@@ -17,7 +17,7 @@
 
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Callable, Literal
+from typing import Callable
 from numpy.typing import ArrayLike
 from sklearn.decomposition import (
     FastICA,
@@ -70,12 +70,12 @@ class PCASpec(Spec):
         }))),
     })
 
-    n_components: Field | int | float | Literal["mle"] | None = DEFAULT
+    n_components: Field | int | float | str | None = DEFAULT
     copy: Field | bool = DEFAULT
     whiten: Field | bool = DEFAULT
     svd_solver: Field | str = DEFAULT
     tol: Field | float = DEFAULT
-    iterated_power: Field | int | Literal["auto"] = DEFAULT
+    iterated_power: Field | int | str = DEFAULT
     n_oversamples: Field | int = DEFAULT
     power_iteration_normalizer: Field | str = DEFAULT
     random_state: Derived | int | None = RANDOM_STATE

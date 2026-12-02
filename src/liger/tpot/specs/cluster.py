@@ -17,7 +17,7 @@
 
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Any, Callable, Literal, Protocol
+from typing import Any, Callable, Protocol
 from numpy.typing import ArrayLike
 from sklearn.cluster import (
     FeatureAgglomeration,
@@ -56,7 +56,7 @@ class FeatureAgglomerationSpec(Spec):
     metric: Field | str | Callable = DEFAULT
     memory: Field | str | MemoryLike | None = DEFAULT
     connectivity: Field | ArrayLike | Callable | None = DEFAULT
-    compute_full_tree: Field | bool | Literal["auto"] = DEFAULT
+    compute_full_tree: Field | bool | str = DEFAULT
     linkage: Field | str = DEFAULT
     pooling_func: Field | Callable = DEFAULT
     distance_threshold: Field | float | None = DEFAULT
