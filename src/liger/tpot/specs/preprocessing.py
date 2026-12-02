@@ -16,12 +16,15 @@
 
 
 from dataclasses import dataclass
-from typing import Any
+from types import MappingProxyType
+from numpy.typing import ArrayLike
 from sklearn.preprocessing import (
     Binarizer,
+    KBinsDiscretizer,
     MaxAbsScaler,
     MinMaxScaler,
     Normalizer,
+    PolynomialFeatures,
     PowerTransformer,
     QuantileTransformer,
     RobustScaler,
@@ -30,6 +33,8 @@ from sklearn.preprocessing import (
 from liger.tpot.spaces import (
     Derived,
     Field,
+    Is,
+    Gate,
     Spec,
     DEFAULT,
     RANDOM_STATE,
@@ -42,6 +47,22 @@ class BinarizerSpec(Spec):
 
     threshold: Field | float = DEFAULT
     copy: Field | bool = DEFAULT
+
+
+@dataclass(frozen=True, kw_only=True)
+class KBinsDiscretizerSpec(Spec):
+    estimator_cls = KBinsDiscretizer
+    gates = MappingProxyType({
+        "quantile_method": Gate(Is("strategy", "quantile")),
+    })
+
+    n_bins: Field | int | ArrayLike = DEFAULT
+    encode: Field | str = DEFAULT
+    strategy: Field | str = DEFAULT
+    quantile_method: Field | str = DEFAULT
+    dtype: Field | type | None = DEFAULT
+    subsample: Field | int | None = DEFAULT
+    random_state: Derived | int | None = RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -67,6 +88,16 @@ class NormalizerSpec(Spec):
 
     norm: Field | str = DEFAULT
     copy: Field | bool = DEFAULT
+
+
+@dataclass(frozen=True, kw_only=True)
+class PolynomialFeaturesSpec(Spec):
+    estimator_cls = PolynomialFeatures
+
+    degree: Field | int | tuple[Field | int, Field | int] = DEFAULT
+    interaction_only: Field | bool = DEFAULT
+    include_bias: Field | bool = DEFAULT
+    order: Field | str = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)

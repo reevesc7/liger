@@ -20,6 +20,7 @@ from typing import Callable
 from types import MappingProxyType
 from sklearn.metrics import DistanceMetric
 from sklearn.neighbors import (
+    KNeighborsClassifier,
     KNeighborsRegressor,
 )
 from liger.tpot.spaces import (
@@ -31,6 +32,28 @@ from liger.tpot.spaces import (
     DEFAULT,
     N_JOBS,
 )
+
+
+@dataclass(frozen=True, kw_only=True)
+class KNeighborsClassifierSpec(Spec):
+    estimator_cls = KNeighborsClassifier
+    activations = MappingProxyType({
+        "leaf_size": Gate(In("algorithm", frozenset({
+            "auto",
+            "ball_tree",
+            "kd_tree",
+        }))),
+        "p": Gate(In("metric", frozenset({"minkowski"}))),
+    })
+
+    n_neighbors: Field | int = DEFAULT
+    weights: Field | str | Callable | None = DEFAULT
+    algorithm: Field | str = DEFAULT
+    leaf_size: Field | int = DEFAULT
+    p: Field | float | int = DEFAULT
+    metric: Field | str | DistanceMetric | Callable = DEFAULT
+    metric_params: Field | dict | None = DEFAULT
+    n_jobs: Derived | int | None = N_JOBS
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -46,10 +69,10 @@ class KNeighborsRegressorSpec(Spec):
     })
 
     n_neighbors: Field | int = DEFAULT
-    weights: Field | str | None = DEFAULT
+    weights: Field | str | Callable | None = DEFAULT
     algorithm: Field | str = DEFAULT
     leaf_size: Field | int = DEFAULT
     p: Field | float | int = DEFAULT
     metric: Field | str | DistanceMetric | Callable = DEFAULT
     metric_params: Field | dict | None = DEFAULT
-    n_jobs: Derived | int = N_JOBS
+    n_jobs: Derived | int | None = N_JOBS
