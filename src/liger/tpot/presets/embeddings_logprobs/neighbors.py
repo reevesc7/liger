@@ -15,12 +15,12 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.specs import neighbors as specs
 from liger.tpot.spaces import (
     Derived,
     searched_c,
     searched_i,
 )
+from liger.tpot.specs import neighbors as specs
 
 
 K_NEIGHBORS_REGRESSOR = specs.KNeighborsRegressorSpec(

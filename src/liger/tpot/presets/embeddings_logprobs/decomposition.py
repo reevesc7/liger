@@ -15,7 +15,6 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.specs import decomposition as specs
 from liger.tpot.spaces import (
     Derived,
     searched_c,
@@ -23,6 +22,7 @@ from liger.tpot.spaces import (
     searched_i,
     N_FEATURES,
 )
+from liger.tpot.specs import decomposition as specs
 
 
 FAST_ICA = specs.FastICASpec(

@@ -15,13 +15,13 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.specs import preprocessing as specs
 from liger.tpot.spaces import (
     Derived,
     searched_c,
     searched_f,
     searched_i,
 )
+from liger.tpot.specs import preprocessing as specs
 
 
 BINARIZER = specs.BinarizerSpec()

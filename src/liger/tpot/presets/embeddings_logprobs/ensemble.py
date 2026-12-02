@@ -15,12 +15,12 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.specs import ensemble as specs
 from liger.tpot.spaces import (
     searched_c,
     searched_f,
     searched_i,
 )
+from liger.tpot.specs import ensemble as specs
 
 
 BAGGING_REGRESSOR = specs.BaggingRegressorSpec(
