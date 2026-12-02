@@ -132,7 +132,7 @@
                                             "<INSTANCE>": "ConfigSpace.Categorical",
                                             "name": "kernel",
                                             "items": [
-                                                "poly",
+                                                "polynomial",
                                                 "rbf",
                                                 "laplacian",
                                                 "cosine"
@@ -395,7 +395,7 @@
                                             "<INSTANCE>": "ConfigSpace.Categorical",
                                             "name": "kernel",
                                             "items": [
-                                                "poly",
+                                                "polynomial",
                                                 "rbf"
                                             ]
                                         },
@@ -484,7 +484,7 @@
                                         "<INSTANCE>": "ConfigSpace.Categorical",
                                         "name": "kernel",
                                         "items": [
-                                            "poly",
+                                            "polynomial",
                                             "rbf",
                                             "laplacian",
                                             "cosine"
@@ -688,7 +688,7 @@
                                         "name": "kernel",
                                         "items": [
                                             "linear",
-                                            "poly",
+                                            "polynomial",
                                             "rbf"
                                         ]
                                     },
@@ -835,7 +835,7 @@
                                         "name": "kernel",
                                         "items": [
                                             "linear",
-                                            "poly",
+                                            "polynomial",
                                             "rbf",
                                             "laplacian",
                                             "cosine"
