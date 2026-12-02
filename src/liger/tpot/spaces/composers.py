@@ -31,7 +31,7 @@ class AsRange:
     ) -> Sequence[float | int]:
         if hi_bound is None:
             hi_bound = float("inf")
-        return self.kind(lo, min(lo + width, hi_bound))
+        return self.kind((lo, min(lo + width, hi_bound)))
 
 
 @dataclass(frozen=True)
