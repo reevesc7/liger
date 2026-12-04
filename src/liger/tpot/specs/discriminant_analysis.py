@@ -19,14 +19,11 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, Protocol
 from numpy.typing import ArrayLike
-from sklearn.discriminant_analysis import (
-    LinearDiscriminantAnalysis,
-    QuadraticDiscriminantAnalysis,
-)
 from liger.tpot.spaces import (
     Field,
     Gate,
     In,
+    Is,
     Spec,
     DEFAULT,
 )
@@ -38,12 +35,9 @@ class EstimatorLike(Protocol):
 
 @dataclass(frozen=True, kw_only=True)
 class LinearDiscriminantAnalysisSpec(Spec):
-    estimator_cls = LinearDiscriminantAnalysis
     gates = MappingProxyType({
-        "shrinkage": Gate(
-            In("solver", frozenset({"lsqr", "eigen"}))
-                & In("covariance_estimator", frozenset({None}))
-        ),
+        "shrinkage": Gate(In("solver", frozenset({"lsqr", "eigen"}))
+            & Is("covariance_estimator", None)),
     })
 
     solver: Field | str = DEFAULT
@@ -57,12 +51,9 @@ class LinearDiscriminantAnalysisSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class QuadraticDiscriminantAnalysisSpec(Spec):
-    estimator_cls = QuadraticDiscriminantAnalysis
     gates = MappingProxyType({
-        "shrinkage": Gate(
-            In("solver", frozenset({"eigen"}))
-                & In("covariance_estimator", frozenset({None}))
-        ),
+        "shrinkage": Gate(In("solver", frozenset({"eigen"}))
+            & Is("covariance_estimator", None)),
     })
 
     solver: Field | str = DEFAULT

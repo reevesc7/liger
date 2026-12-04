@@ -19,22 +19,7 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, Callable, Iterable, Protocol
 from numpy.typing import ArrayLike
-from sklearn.linear_model import (
-    ARDRegression,
-    ElasticNet,
-    ElasticNetCV,
-    Lars,
-    Lasso,
-    LassoLars,
-    LassoLarsCV,
-    LogisticRegression,
-    Ridge,
-    RidgeCV,
-    SGDClassifier,
-    SGDRegressor,
-)
 from liger.tpot.spaces import (
-    Derived,
     Field,
     Gate,
     In,
@@ -54,8 +39,6 @@ class CVSplitterLike(Protocol):
 
 @dataclass(frozen=True, kw_only=True)
 class ARDRegressionSpec(Spec):
-    estimator_cls = ARDRegression
-
     max_iter: Field | int = DEFAULT
     tol: Field | float = DEFAULT
     alpha_1: Field | float = DEFAULT
@@ -71,8 +54,6 @@ class ARDRegressionSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class ElasticNetSpec(Spec):
-    estimator_cls = ElasticNet
-
     alpha: Field | float = DEFAULT
     l1_ratio: Field | float = DEFAULT
     fit_intercept: Field | bool = DEFAULT
@@ -82,14 +63,12 @@ class ElasticNetSpec(Spec):
     tol: Field | float = DEFAULT
     warm_start: Field | bool = DEFAULT
     positive: Field | bool = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     selection: Field | str = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class ElasticNetCVSpec(Spec):
-    estimator_cls = ElasticNetCV
-
     l1_ratio: Field | float | list[Field | float] = DEFAULT
     eps: Field | float = DEFAULT
     alphas: Field | int | ArrayLike = DEFAULT
@@ -100,16 +79,14 @@ class ElasticNetCVSpec(Spec):
     cv: Field | int | CVSplitterLike | Iterable | None = DEFAULT
     copy_X: Field | bool = DEFAULT
     verbose: Field | bool | int = DEFAULT
-    n_jobs: Derived | int | None = N_JOBS
+    n_jobs: Field | int | None = N_JOBS
     positive: Field | bool = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     selection: Field | str = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class LarsSpec(Spec):
-    estimator_cls = Lars
-
     fit_intercept: Field | bool = DEFAULT
     verbose: Field | bool | int = DEFAULT
     precompute: Field | bool | str | ArrayLike = DEFAULT
@@ -118,13 +95,11 @@ class LarsSpec(Spec):
     copy_X: Field | bool = DEFAULT
     fit_path: Field | bool = DEFAULT
     jitter: Field | float | None = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)
 class LassoSpec(Spec):
-    estimator_cls = Lasso
-
     alpha: Field | float = DEFAULT
     fit_intercept: Field | bool = DEFAULT
     precompute: Field | bool | ArrayLike = DEFAULT
@@ -133,14 +108,12 @@ class LassoSpec(Spec):
     tol: Field | float = DEFAULT
     warm_start: Field | bool = DEFAULT
     positive: Field | bool = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     selection: Field | str = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class LassoLarsSpec(Spec):
-    estimator_cls = LassoLars
-
     alpha: Field | float = DEFAULT
     fit_intercept: Field | bool = DEFAULT
     verbose: Field | bool | int = DEFAULT
@@ -151,13 +124,11 @@ class LassoLarsSpec(Spec):
     fit_path: Field | bool = DEFAULT
     positive: Field | bool = DEFAULT
     jitter: Field | float | None = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)
 class LassoLarsCVSpec(Spec):
-    estimator_cls = LassoLarsCV
-
     fit_intercept: Field | bool = DEFAULT
     verbose: Field | bool | int = DEFAULT
     max_iter: Field | int = DEFAULT
@@ -172,7 +143,6 @@ class LassoLarsCVSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class LogisticRegressionSpec(Spec):
-    estimator_cls = LogisticRegression
     gates = MappingProxyType({
         "l1_ratio": Gate(In("solver", frozenset({"liblinear", "saga"}))),
         "intercept_scaling": Gate(
@@ -193,7 +163,7 @@ class LogisticRegressionSpec(Spec):
     fit_intercept: Field | bool = DEFAULT
     intercept_scaling: Field | float = DEFAULT
     class_weight: Field | str | dict = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     solver: Field | str = DEFAULT
     max_iter: Field | int = DEFAULT
     verbose: Field | int = DEFAULT
@@ -202,8 +172,6 @@ class LogisticRegressionSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class RidgeSpec(Spec):
-    estimator_cls = Ridge
-
     alpha: Field | float | ArrayLike = DEFAULT
     fit_intercept: Field | bool = DEFAULT
     copy_X: Field | bool = DEFAULT
@@ -211,12 +179,11 @@ class RidgeSpec(Spec):
     tol: Field | float = DEFAULT
     solver: Field | str = DEFAULT
     positive: Field | bool = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)
 class RidgeCVSpec(Spec):
-    estimator_cls = RidgeCV
     gates = MappingProxyType({
         "store_cv_results": Gate(Is("cv", None)),
         "alpha_per_target": Gate(Is("cv", None)),
@@ -233,7 +200,6 @@ class RidgeCVSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class SGDClassifierSpec(Spec):
-    estimator_cls = SGDClassifier
     gates = MappingProxyType({
         "l1_ratio": Gate(Is("penalty", "elasticnet")),
         "tol": Gate(Is("early_stopping", True)),
@@ -259,8 +225,8 @@ class SGDClassifierSpec(Spec):
     shuffle: Field | bool = DEFAULT
     verbose: Field | int = DEFAULT
     epsilon: Field | float = DEFAULT
-    n_jobs: Derived | int | None = N_JOBS
-    random_state: Derived | int | None = RANDOM_STATE
+    n_jobs: Field | int | None = N_JOBS
+    random_state: Field | int | None = RANDOM_STATE
     # NOTE: 'learning_rate' may be in {"pa1", "pa2"} only if 'loss' == "hinge".
     learning_rate: Field | str = DEFAULT
     eta0: Field | float = DEFAULT
@@ -275,7 +241,6 @@ class SGDClassifierSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class SGDRegressorSpec(Spec):
-    estimator_cls = SGDRegressor
     gates = MappingProxyType({
         "l1_ratio": Gate(Is("penalty", "elasticnet")),
         "tol": Gate(Is("early_stopping", True)),
@@ -301,7 +266,7 @@ class SGDRegressorSpec(Spec):
     shuffle: Field | bool = DEFAULT
     verbose: Field | int = DEFAULT
     epsilon: Field | float = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     # NOTE: 'learning_rate' may be in {"pa1", "pa2"} only if
     #       'loss' == "epsilon_insensitive".
     learning_rate: Field | str = DEFAULT

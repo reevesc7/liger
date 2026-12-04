@@ -18,20 +18,7 @@
 from dataclasses import dataclass
 from types import MappingProxyType
 from numpy.typing import ArrayLike
-from sklearn.preprocessing import (
-    Binarizer,
-    KBinsDiscretizer,
-    MaxAbsScaler,
-    MinMaxScaler,
-    Normalizer,
-    PolynomialFeatures,
-    PowerTransformer,
-    QuantileTransformer,
-    RobustScaler,
-    StandardScaler,
-)
 from liger.tpot.spaces import (
-    Derived,
     Field,
     Is,
     Gate,
@@ -43,15 +30,12 @@ from liger.tpot.spaces import (
 
 @dataclass(frozen=True, kw_only=True)
 class BinarizerSpec(Spec):
-    estimator_cls = Binarizer
-
     threshold: Field | float = DEFAULT
     copy: Field | bool = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class KBinsDiscretizerSpec(Spec):
-    estimator_cls = KBinsDiscretizer
     gates = MappingProxyType({
         "quantile_method": Gate(Is("strategy", "quantile")),
     })
@@ -62,21 +46,17 @@ class KBinsDiscretizerSpec(Spec):
     quantile_method: Field | str = DEFAULT
     dtype: Field | type | None = DEFAULT
     subsample: Field | int | None = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)
 class MaxAbsScalerSpec(Spec):
-    estimator_cls = MaxAbsScaler
-
     copy: Field | bool = DEFAULT
     clip: Field | bool = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class MinMaxScalerSpec(Spec):
-    estimator_cls = MinMaxScaler
-
     feature_range: Field | tuple[Field | float, Field | float] = DEFAULT
     copy: Field | bool = DEFAULT
     clip: Field | bool = DEFAULT
@@ -84,16 +64,12 @@ class MinMaxScalerSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class NormalizerSpec(Spec):
-    estimator_cls = Normalizer
-
     norm: Field | str = DEFAULT
     copy: Field | bool = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class PolynomialFeaturesSpec(Spec):
-    estimator_cls = PolynomialFeatures
-
     degree: Field | int | tuple[Field | int, Field | int] = DEFAULT
     interaction_only: Field | bool = DEFAULT
     include_bias: Field | bool = DEFAULT
@@ -102,8 +78,6 @@ class PolynomialFeaturesSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class PowerTransformerSpec(Spec):
-    estimator_cls = PowerTransformer
-
     method: Field | str = DEFAULT
     standardize: Field | bool = DEFAULT
     copy: Field | bool = DEFAULT
@@ -111,20 +85,16 @@ class PowerTransformerSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class QuantileTransformerSpec(Spec):
-    estimator_cls = QuantileTransformer
-
     n_quantiles: Field | int = DEFAULT
     output_distribution: Field | str = DEFAULT
     ignore_implicit_zeros: Field | bool = DEFAULT
     subsample: Field | int | None = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     copy: Field | bool = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class RobustScalerSpec(Spec):
-    estimator_cls = RobustScaler
-
     with_centering: Field | bool = DEFAULT
     with_scaling: Field | bool = DEFAULT
     quantile_range: Field | tuple[Field | float, Field | float] = DEFAULT
@@ -134,8 +104,6 @@ class RobustScalerSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class StandarScalerSpec(Spec):
-    estimator_cls = StandardScaler
-
     copy: Field | bool = DEFAULT
     with_mean: Field | bool = DEFAULT
     with_std: Field | bool = DEFAULT

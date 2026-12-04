@@ -20,16 +20,10 @@ from types import MappingProxyType
 from typing import Any, Callable, Protocol, runtime_checkable
 from numpy.typing import ArrayLike
 from sklearn.base import BaseEstimator
-from sklearn.impute import (
-    IterativeImputer,
-    KNNImputer,
-    SimpleImputer,
-)
 from liger.tpot.spaces import (
-    Derived,
     Field,
     Gate,
-    In,
+    Is,
     IsInstance,
     Spec,
     DEFAULT,
@@ -44,10 +38,9 @@ class SupportsReturnStd(Protocol):
 
 @dataclass(frozen=True, kw_only=True)
 class IterativeImputerSpec(Spec):
-    estimator_cls = IterativeImputer
     gates = MappingProxyType({
         "sample_posterior": Gate(IsInstance("estimator", SupportsReturnStd)),
-        "fill_value": Gate(In("initial_strategy", frozenset({"constant"}))),
+        "fill_value": Gate(Is("initial_strategy", "constant")),
     })
 
     estimator: Field | BaseEstimator = DEFAULT
@@ -63,15 +56,13 @@ class IterativeImputerSpec(Spec):
     min_value: Field | float | ArrayLike = DEFAULT
     max_value: Field | float | ArrayLike = DEFAULT
     verbose: Field | int = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     add_indicator: Field | bool = DEFAULT
     keep_empty_features: Field | bool = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class KNNImputerSpec(Spec):
-    estimator_cls = KNNImputer
-
     missing_values: Field | float | int = DEFAULT
     n_neighbors: Field | int = DEFAULT
     weights: Field | str | None = DEFAULT
@@ -83,9 +74,8 @@ class KNNImputerSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class SimpleImputerSpec(Spec):
-    estimator_cls = SimpleImputer
     gates = MappingProxyType({
-        "fill_value": Gate(In("initial_strategy", frozenset({"constant"}))),
+        "fill_value": Gate(Is("initial_strategy", "constant")),
     })
 
     missing_values: Field | float | int | str | None = DEFAULT

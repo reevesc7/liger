@@ -18,16 +18,11 @@
 from dataclasses import dataclass
 from typing import Callable
 from types import MappingProxyType
-from sklearn.metrics import DistanceMetric
-from sklearn.neighbors import (
-    KNeighborsClassifier,
-    KNeighborsRegressor,
-)
 from liger.tpot.spaces import (
-    Derived,
     Field,
     Gate,
     In,
+    Is,
     Spec,
     DEFAULT,
     N_JOBS,
@@ -36,14 +31,13 @@ from liger.tpot.spaces import (
 
 @dataclass(frozen=True, kw_only=True)
 class KNeighborsClassifierSpec(Spec):
-    estimator_cls = KNeighborsClassifier
     activations = MappingProxyType({
         "leaf_size": Gate(In("algorithm", frozenset({
             "auto",
             "ball_tree",
             "kd_tree",
         }))),
-        "p": Gate(In("metric", frozenset({"minkowski"}))),
+        "p": Gate(Is("metric", "minkowski")),
     })
 
     n_neighbors: Field | int = DEFAULT
@@ -51,21 +45,20 @@ class KNeighborsClassifierSpec(Spec):
     algorithm: Field | str = DEFAULT
     leaf_size: Field | int = DEFAULT
     p: Field | float | int = DEFAULT
-    metric: Field | str | DistanceMetric | Callable = DEFAULT
+    metric: Field | str | Callable = DEFAULT
     metric_params: Field | dict | None = DEFAULT
-    n_jobs: Derived | int | None = N_JOBS
+    n_jobs: Field | int | None = N_JOBS
 
 
 @dataclass(frozen=True, kw_only=True)
 class KNeighborsRegressorSpec(Spec):
-    estimator_cls = KNeighborsRegressor
     activations = MappingProxyType({
         "leaf_size": Gate(In("algorithm", frozenset({
             "auto",
             "ball_tree",
             "kd_tree",
         }))),
-        "p": Gate(In("metric", frozenset({"minkowski"}))),
+        "p": Gate(Is("metric", "minkowski")),
     })
 
     n_neighbors: Field | int = DEFAULT
@@ -73,6 +66,6 @@ class KNeighborsRegressorSpec(Spec):
     algorithm: Field | str = DEFAULT
     leaf_size: Field | int = DEFAULT
     p: Field | float | int = DEFAULT
-    metric: Field | str | DistanceMetric | Callable = DEFAULT
+    metric: Field | str | Callable = DEFAULT
     metric_params: Field | dict | None = DEFAULT
-    n_jobs: Derived | int | None = N_JOBS
+    n_jobs: Field | int | None = N_JOBS

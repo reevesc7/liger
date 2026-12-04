@@ -17,12 +17,7 @@
 
 from dataclasses import dataclass
 from numpy.typing import ArrayLike
-from sklearn.tree import (
-    DecisionTreeClassifier,
-    DecisionTreeRegressor,
-)
 from liger.tpot.spaces import (
-    Derived,
     Field,
     Spec,
     DEFAULT,
@@ -32,8 +27,6 @@ from liger.tpot.spaces import (
 
 @dataclass(frozen=True, kw_only=True)
 class DecisionTreeClassifierSpec(Spec):
-    estimator_cls = DecisionTreeClassifier
-
     criterion: Field | str = DEFAULT
     splitter: Field | str = DEFAULT
     max_depth: Field | int | None = DEFAULT
@@ -41,7 +34,7 @@ class DecisionTreeClassifierSpec(Spec):
     min_samples_leaf: Field | float | int = DEFAULT
     min_weight_fraction_leaf: Field | float = DEFAULT
     max_features: Field | float | int | str | None = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     max_leaf_nodes: Field | int | None = DEFAULT
     min_impurity_decrease: Field | float = DEFAULT
     class_weight: Field | str | dict | list[dict] | None = DEFAULT
@@ -51,8 +44,6 @@ class DecisionTreeClassifierSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class DecisionTreeRegressorSpec(Spec):
-    estimator_cls = DecisionTreeRegressor
-
     criterion: Field | str = DEFAULT
     splitter: Field | str = DEFAULT
     max_depth: Field | int | None = DEFAULT
@@ -60,7 +51,7 @@ class DecisionTreeRegressorSpec(Spec):
     min_samples_leaf: Field | float | int = DEFAULT
     min_weight_fraction_leaf: Field | float = DEFAULT
     max_features: Field | float | int | str | None = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     max_leaf_nodes: Field | int | None = DEFAULT
     min_impurity_decrease: Field | float = DEFAULT
     ccp_alpha: Field | float = DEFAULT

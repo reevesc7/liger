@@ -17,13 +17,6 @@
 
 from dataclasses import dataclass
 from typing import Callable
-from sklearn.feature_selection import (
-    RFE,
-    SelectFromModel,
-    SelectFwe,
-    SelectPercentile,
-    VarianceThreshold,
-)
 from liger.tpot.spaces import (
     Field,
     Spec,
@@ -33,8 +26,6 @@ from liger.tpot.spaces import (
 
 @dataclass(frozen=True, kw_only=True)
 class RFESpec(Spec):
-    estimator_cls = RFE
-
     n_features_to_select: Field | float | int | None = DEFAULT
     step: Field | float | int | None = DEFAULT
     verbose: Field | int = DEFAULT
@@ -43,8 +34,6 @@ class RFESpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class SelectFromModelSpec(Spec):
-    estimator_cls = SelectFromModel
-
     threshold: Field | float | str | None = DEFAULT
     prefit: Field | bool = DEFAULT
     norm_order: Field | float | int = DEFAULT
@@ -54,22 +43,16 @@ class SelectFromModelSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class SelectFweSpec(Spec):
-    estimator_cls = SelectFwe
-
     score_func: Field | Callable = DEFAULT
     alpha: Field | float = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class SelectPercentileSpec(Spec):
-    estimator_cls = SelectPercentile
-
     score_func: Field | Callable = DEFAULT
     percentile: Field | int = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class VarianceThresholdSpec(Spec):
-    estimator_cls = VarianceThreshold
-
     threshold: Field | float = DEFAULT

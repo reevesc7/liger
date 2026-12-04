@@ -19,25 +19,11 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, Callable, Protocol, Sequence
 from numpy.typing import ArrayLike
-from sklearn.ensemble import (
-    AdaBoostClassifier,
-    AdaBoostRegressor,
-    BaggingClassifier,
-    BaggingRegressor,
-    ExtraTreesClassifier,
-    ExtraTreesRegressor,
-    GradientBoostingClassifier,
-    GradientBoostingRegressor,
-    HistGradientBoostingClassifier,
-    HistGradientBoostingRegressor,
-    RandomForestClassifier,
-    RandomForestRegressor,
-)
 from liger.tpot.spaces import (
-    Derived,
     Field,
     Gate,
     In,
+    Is,
     Not,
     Spec,
     DEFAULT,
@@ -53,28 +39,23 @@ class EstimatorLike(Protocol):
 
 @dataclass(frozen=True, kw_only=True)
 class AdaBoostClassifierSpec(Spec):
-    estimator_cls = AdaBoostClassifier
-
     n_estimators: Field | int = DEFAULT
     learning_rate: Field | float = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)
 class AdaBoostRegressorSpec(Spec):
-    estimator_cls = AdaBoostRegressor
-
     n_estimators: Field | int = DEFAULT
     learning_rate: Field | float = DEFAULT
     loss: Field | str = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)
 class BaggingClassifierSpec(Spec):
-    estimator_cls = BaggingClassifier
     activations = MappingProxyType({
-        "oob_score": Gate(In("bootstrap", frozenset({True}))),
+        "oob_score": Gate(Is("bootstrap", True)),
     })
 
     n_estimators: Field | int = DEFAULT
@@ -84,16 +65,15 @@ class BaggingClassifierSpec(Spec):
     bootstrap_features: Field | bool = DEFAULT
     oob_score: Field | bool = DEFAULT
     warm_start: Field | bool = DEFAULT
-    n_jobs: Derived | int = N_JOBS
-    random_state: Derived | int | None = RANDOM_STATE
+    n_jobs: Field | int = N_JOBS
+    random_state: Field | int | None = RANDOM_STATE
     verbose: Field | int = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class BaggingRegressorSpec(Spec):
-    estimator_cls = BaggingRegressor
     activations = MappingProxyType({
-        "oob_score": Gate(In("bootstrap", frozenset({True}))),
+        "oob_score": Gate(Is("bootstrap", True)),
     })
 
     n_estimators: Field | int = DEFAULT
@@ -103,17 +83,16 @@ class BaggingRegressorSpec(Spec):
     bootstrap_features: Field | bool = DEFAULT
     oob_score: Field | bool = DEFAULT
     warm_start: Field | bool = DEFAULT
-    n_jobs: Derived | int = N_JOBS
-    random_state: Derived | int | None = RANDOM_STATE
+    n_jobs: Field | int = N_JOBS
+    random_state: Field | int | None = RANDOM_STATE
     verbose: Field | int = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class ExtraTreesClassifierSpec(Spec):
-    estimator_cls = ExtraTreesClassifier
     activations = MappingProxyType({
-        "oob_score": Gate(In("bootstrap", frozenset({True}))),
-        "max_samples": Gate(In("bootstrap", frozenset({True}))),
+        "oob_score": Gate(Is("bootstrap", True)),
+        "max_samples": Gate(Is("bootstrap", True)),
     })
 
     n_estimators: Field | int = DEFAULT
@@ -127,8 +106,8 @@ class ExtraTreesClassifierSpec(Spec):
     min_impurity_decrease: Field | float = DEFAULT
     bootstrap: Field | bool = DEFAULT
     oob_score: Field | bool | Callable = DEFAULT
-    n_jobs: Derived | int = N_JOBS
-    random_state: Derived | int | None = RANDOM_STATE
+    n_jobs: Field | int = N_JOBS
+    random_state: Field | int | None = RANDOM_STATE
     verbose: Field | int = DEFAULT
     warm_start: Field | bool = DEFAULT
     class_weight: Field | dict | list[dict] | str | None = DEFAULT
@@ -139,10 +118,9 @@ class ExtraTreesClassifierSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class ExtraTreesRegressorSpec(Spec):
-    estimator_cls = ExtraTreesRegressor
     activations = MappingProxyType({
-        "oob_score": Gate(In("bootstrap", frozenset({True}))),
-        "max_samples": Gate(In("bootstrap", frozenset({True}))),
+        "oob_score": Gate(Is("bootstrap", True)),
+        "max_samples": Gate(Is("bootstrap", True)),
     })
 
     n_estimators: Field | int = DEFAULT
@@ -156,8 +134,8 @@ class ExtraTreesRegressorSpec(Spec):
     min_impurity_decrease: Field | float = DEFAULT
     bootstrap: Field | bool = DEFAULT
     oob_score: Field | bool | Callable = DEFAULT
-    n_jobs: Derived | int = N_JOBS
-    random_state: Derived | int | None = RANDOM_STATE
+    n_jobs: Field | int = N_JOBS
+    random_state: Field | int | None = RANDOM_STATE
     verbose: Field | int = DEFAULT
     warm_start: Field | bool = DEFAULT
     ccp_alpha: Field | float = DEFAULT
@@ -167,7 +145,6 @@ class ExtraTreesRegressorSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class GradientBoostingClassifierSpec(Spec):
-    estimator_cls = GradientBoostingClassifier
     activations = MappingProxyType({
         "validation_fraction": Gate(Not("n_iter_no_change", None)),
         "tol": Gate(Not("n_iter_no_change", None)),
@@ -183,7 +160,7 @@ class GradientBoostingClassifierSpec(Spec):
     max_depth: Field | int | None = DEFAULT
     min_impurity_decrease: Field | float = DEFAULT
     init: Field | EstimatorLike | str | None = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     max_features: Field | float | int | str | None = DEFAULT
     verbose: Field | int = DEFAULT
     max_leaf_nodes: Field | int | None = DEFAULT
@@ -196,7 +173,6 @@ class GradientBoostingClassifierSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class GradientBoostingRegressorSpec(Spec):
-    estimator_cls = GradientBoostingRegressor
     activations = MappingProxyType({
         "alpha": Gate(In("loss", frozenset({"huber", "quantile"}))),
         "validation_fraction": Gate(Not("n_iter_no_change", None)),
@@ -213,7 +189,7 @@ class GradientBoostingRegressorSpec(Spec):
     max_depth: Field | int | None = DEFAULT
     min_impurity_decrease: Field | float = DEFAULT
     init: Field | EstimatorLike | str | None = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     max_features: Field | float | int | str | None = DEFAULT
     alpha: Field | float = DEFAULT
     verbose: Field | int = DEFAULT
@@ -227,7 +203,6 @@ class GradientBoostingRegressorSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class HistGradientBoostingClassifierSpec(Spec):
-    estimator_cls = HistGradientBoostingClassifier
     activations = MappingProxyType({
         "validation_fraction": Gate(Not("early_stopping", False)),
         "n_iter_no_change": Gate(Not("early_stopping", False)),
@@ -253,13 +228,12 @@ class HistGradientBoostingClassifierSpec(Spec):
     n_iter_no_change: Field | int = DEFAULT
     tol: Field | float = DEFAULT
     verbose: Field | int = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     class_weight: Field | dict | str | None = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class HistGradientBoostingRegressorSpec(Spec):
-    estimator_cls = HistGradientBoostingRegressor
     activations = MappingProxyType({
         "validation_fraction": Gate(Not("early_stopping", False)),
         "n_iter_no_change": Gate(Not("early_stopping", False)),
@@ -286,15 +260,14 @@ class HistGradientBoostingRegressorSpec(Spec):
     n_iter_no_change: Field | int = DEFAULT
     tol: Field | float = DEFAULT
     verbose: Field | int = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)
 class RandomForestClassifierSpec(Spec):
-    estimator_cls = RandomForestClassifier
     activations = MappingProxyType({
-        "oob_score": Gate(In("bootstrap", frozenset({True}))),
-        "max_samples": Gate(In("bootstrap", frozenset({True}))),
+        "oob_score": Gate(Is("bootstrap", True)),
+        "max_samples": Gate(Is("bootstrap", True)),
     })
 
     n_estimators: Field | int = DEFAULT
@@ -308,8 +281,8 @@ class RandomForestClassifierSpec(Spec):
     min_impurity_decrease: Field | float = DEFAULT
     bootstrap: Field | bool = DEFAULT
     oob_score: Field | bool | Callable = DEFAULT
-    n_jobs: Derived | int = N_JOBS
-    random_state: Derived | int | None = RANDOM_STATE
+    n_jobs: Field | int = N_JOBS
+    random_state: Field | int | None = RANDOM_STATE
     verbose: Field | int = DEFAULT
     warm_start: Field | bool = DEFAULT
     class_weight: Field | dict | list[dict] | str | None = DEFAULT
@@ -320,10 +293,9 @@ class RandomForestClassifierSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class RandomForestRegressorSpec(Spec):
-    estimator_cls = RandomForestRegressor
     activations = MappingProxyType({
-        "oob_score": Gate(In("bootstrap", frozenset({True}))),
-        "max_samples": Gate(In("bootstrap", frozenset({True}))),
+        "oob_score": Gate(Is("bootstrap", True)),
+        "max_samples": Gate(Is("bootstrap", True)),
     })
 
     n_estimators: Field | int = DEFAULT
@@ -337,8 +309,8 @@ class RandomForestRegressorSpec(Spec):
     min_impurity_decrease: Field | float = DEFAULT
     bootstrap: Field | bool = DEFAULT
     oob_score: Field | bool | Callable = DEFAULT
-    n_jobs: Derived | int = N_JOBS
-    random_state: Derived | int | None = RANDOM_STATE
+    n_jobs: Field | int = N_JOBS
+    random_state: Field | int | None = RANDOM_STATE
     verbose: Field | int = DEFAULT
     warm_start: Field | bool = DEFAULT
     ccp_alpha: Field | float = DEFAULT

@@ -19,13 +19,11 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, Callable, Protocol
 from numpy.typing import ArrayLike
-from sklearn.cluster import (
-    FeatureAgglomeration,
-)
 from liger.tpot.spaces import (
     Field,
     Gate,
     In,
+    Is,
     Spec,
     DEFAULT,
 )
@@ -45,11 +43,10 @@ class MemoryLike(Protocol):
 
 @dataclass(frozen=True, kw_only=True)
 class FeatureAgglomerationSpec(Spec):
-    estimator_cls = FeatureAgglomeration
-    activations = MappingProxyType({
-        "n_clusters": Gate(In("distance_threshold", frozenset({None})), None),
+    gates = MappingProxyType({
+        "n_clusters": Gate(Is("distance_threshold", None), None),
         "metric": Gate(In("linkage", frozenset({"complete", "average", "single"}))),
-        "compute_full_tree": Gate(In("distance_threshold", frozenset({None}))),
+        "compute_full_tree": Gate(Is("distance_threshold", None)),
     })
 
     n_clusters: Field | int | None = DEFAULT

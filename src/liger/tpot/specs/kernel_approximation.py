@@ -18,12 +18,7 @@
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Callable
-from sklearn.kernel_approximation import (
-    Nystroem,
-    RBFSampler,
-)
 from liger.tpot.spaces import (
-    Derived,
     Field,
     Gate,
     In,
@@ -36,7 +31,6 @@ from liger.tpot.spaces import (
 
 @dataclass(frozen=True, kw_only=True)
 class NystroemSpec(Spec):
-    estimator_cls = Nystroem
     activations = MappingProxyType({
         "gamma": Gate(In("kernel", frozenset({
             "rbf",
@@ -56,14 +50,12 @@ class NystroemSpec(Spec):
     degree: Field | float | None = DEFAULT
     kernel_params: Field | dict | None = DEFAULT
     n_components: Field | int = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
-    n_jobs: Derived | int | None = N_JOBS
+    random_state: Field | int | None = RANDOM_STATE
+    n_jobs: Field | int | None = N_JOBS
 
 
 @dataclass(frozen=True, kw_only=True)
 class RBFSamplerSpec(Spec):
-    estimator_cls = RBFSampler
-
     gamma: Field | float | str = DEFAULT
     n_components: Field | int = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE

@@ -19,16 +19,11 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Callable
 from numpy.typing import ArrayLike
-from sklearn.decomposition import (
-    FastICA,
-    PCA,
-    TruncatedSVD,
-)
 from liger.tpot.spaces import (
-    Derived,
     Field,
     Gate,
     In,
+    Is,
     Spec,
     DEFAULT,
     RANDOM_STATE,
@@ -37,7 +32,6 @@ from liger.tpot.spaces import (
 
 @dataclass(frozen=True, kw_only=True)
 class FastICASpec(Spec):
-    estimator_cls = FastICA
     activations = MappingProxyType({
         "whiten_solver": Gate(In("whiten", frozenset({
             True,
@@ -55,19 +49,16 @@ class FastICASpec(Spec):
     tol: Field | int = DEFAULT
     w_init: Field | ArrayLike | None = DEFAULT
     whiten_solver: Field | str = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)
 class PCASpec(Spec):
-    estimator_cls = PCA
     activations = MappingProxyType({
-        "tol": Gate(In("svd_solver", frozenset({"arpack"}))),
-        "iterated_power": Gate(In("svd_solver", frozenset({"randomized"}))),
-        "n_oversamples": Gate(In("svd_solver", frozenset({"randomized"}))),
-        "power_iteration_normalizer": Gate(In("svd_solver", frozenset({
-            "randomized",
-        }))),
+        "tol": Gate(Is("svd_solver", "arpack")),
+        "iterated_power": Gate(Is("svd_solver", "randomized")),
+        "n_oversamples": Gate(Is("svd_solver", "randomized")),
+        "power_iteration_normalizer": Gate(Is("svd_solver", "randomized")),
     })
 
     n_components: Field | int | float | str | None = DEFAULT
@@ -78,19 +69,16 @@ class PCASpec(Spec):
     iterated_power: Field | int | str = DEFAULT
     n_oversamples: Field | int = DEFAULT
     power_iteration_normalizer: Field | str = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)
 class TruncatedSVDSpec(Spec):
-    estimator_cls = TruncatedSVD
     activations = MappingProxyType({
-        "n_iter": Gate(In("svd_solver", frozenset({"randomized"}))),
-        "n_oversamples": Gate(In("svd_solver", frozenset({"randomized"}))),
-        "power_iteration_normalizer": Gate(In("svd_solver", frozenset({
-            "randomized",
-        }))),
-        "tol": Gate(In("svd_solver", frozenset({"arpack"}))),
+        "n_iter": Gate(Is("svd_solver", "randomized")),
+        "n_oversamples": Gate(Is("svd_solver", "randomized")),
+        "power_iteration_normalizer": Gate(Is("svd_solver", "randomized")),
+        "tol": Gate(Is("svd_solver", "arpack")),
     })
 
     n_components: Field | int = DEFAULT
@@ -98,5 +86,5 @@ class TruncatedSVDSpec(Spec):
     n_iter: Field | int = DEFAULT
     n_oversamples: Field | int = DEFAULT
     power_iteration_normalizer: Field | str = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     tol: Field | float = DEFAULT

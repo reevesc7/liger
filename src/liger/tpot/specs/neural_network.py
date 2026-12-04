@@ -18,12 +18,7 @@
 from dataclasses import dataclass
 from types import MappingProxyType
 from numpy.typing import ArrayLike
-from sklearn.neural_network import (
-    MLPClassifier,
-    MLPRegressor,
-)
 from liger.tpot.spaces import (
-    Derived,
     Field,
     Gate,
     In,
@@ -37,9 +32,8 @@ from liger.tpot.spaces import (
 
 @dataclass(frozen=True, kw_only=True)
 class MLPClassifierSpec(Spec):
-    estimator_cls = MLPClassifier
     activations = MappingProxyType({
-        "batch_size": Gate(Not("solver", "lbfgs")),
+        "batch_size": Gate(In("solver", frozenset({"sgd", "adam"}))),
         "learning_rate": Gate(Is("solver", "sgd")),
         "learning_rate_init": Gate(In("solver", frozenset({"sgd", "adam"}))),
         "power_t": Gate(Is("solver", "sgd") & Is("learning_rate", "invscaling")),
@@ -68,7 +62,7 @@ class MLPClassifierSpec(Spec):
     power_t: Field | float = DEFAULT
     max_iter: Field | int = DEFAULT
     shuffle: Field | bool = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     tol: Field | float = DEFAULT
     verbose: Field | bool = DEFAULT
     warm_start: Field | bool = DEFAULT
@@ -85,9 +79,8 @@ class MLPClassifierSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class MLPRegressorSpec(Spec):
-    estimator_cls = MLPRegressor
     activations = MappingProxyType({
-        "batch_size": Gate(Not("solver", "lbfgs")),
+        "batch_size": Gate(In("solver", frozenset({"sgd", "adam"}))),
         "learning_rate": Gate(Is("solver", "sgd")),
         "learning_rate_init": Gate(In("solver", frozenset({"sgd", "adam"}))),
         "power_t": Gate(Is("solver", "sgd") & Is("learning_rate", "invscaling")),
@@ -117,7 +110,7 @@ class MLPRegressorSpec(Spec):
     power_t: Field | float = DEFAULT
     max_iter: Field | int = DEFAULT
     shuffle: Field | bool = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     tol: Field | float = DEFAULT
     verbose: Field | bool = DEFAULT
     warm_start: Field | bool = DEFAULT

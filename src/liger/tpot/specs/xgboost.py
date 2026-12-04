@@ -20,12 +20,7 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Callable
 from numpy.typing import ArrayLike
-from xgboost import (
-    XGBClassifier,
-    XGBRegressor,
-)
 from liger.tpot.spaces import (
-    Derived,
     Field,
     Gate,
     Is,
@@ -38,7 +33,6 @@ from liger.tpot.spaces import (
 
 @dataclass(frozen=True, kw_only=True)
 class XGBClassifierSpec(Spec):
-    estimator_cls = XGBClassifier
     gates = MappingProxyType({
         "max_cat_to_onehot": Gate(Is("enable_categorical", True)),
         "max_cat_threshold": Gate(Is("enable_categorical", True)),
@@ -54,7 +48,7 @@ class XGBClassifierSpec(Spec):
     objective: Field | str | Callable | None = DEFAULT
     booster: Field | str = DEFAULT
     tree_method: Field | str = DEFAULT
-    n_jobs: Derived | int | None = N_JOBS
+    n_jobs: Field | int | None = N_JOBS
     gamma: Field | float = DEFAULT
     min_child_weight: Field | float = DEFAULT
     max_delta_step: Field | float = DEFAULT
@@ -67,7 +61,7 @@ class XGBClassifierSpec(Spec):
     reg_lambda: Field | float = DEFAULT
     scale_pos_weight: Field | float = DEFAULT
     base_score: Field | float | list[float] | None = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     missing: Field | float = DEFAULT
     num_parallel_tree: Field | int = DEFAULT
     monotone_constraints: (Field
@@ -95,7 +89,6 @@ class XGBClassifierSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class XGBRegressorSpec(Spec):
-    estimator_cls = XGBRegressor
     gates = MappingProxyType({
         "max_cat_to_onehot": Gate(Is("enable_categorical", True)),
         "max_cat_threshold": Gate(Is("enable_categorical", True)),
@@ -111,7 +104,7 @@ class XGBRegressorSpec(Spec):
     objective: Field | str | Callable | None = DEFAULT
     booster: Field | str = DEFAULT
     tree_method: Field | str = DEFAULT
-    n_jobs: Derived | int | None = N_JOBS
+    n_jobs: Field | int | None = N_JOBS
     gamma: Field | float = DEFAULT
     min_child_weight: Field | float = DEFAULT
     max_delta_step: Field | float = DEFAULT
@@ -124,7 +117,7 @@ class XGBRegressorSpec(Spec):
     reg_lambda: Field | float = DEFAULT
     scale_pos_weight: Field | float = DEFAULT
     base_score: Field | float | list[float] | None = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     missing: Field | float = DEFAULT
     num_parallel_tree: Field | int = DEFAULT
     monotone_constraints: (Field

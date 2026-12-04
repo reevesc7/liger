@@ -16,18 +16,18 @@
 
 
 from dataclasses import dataclass
-from sklearn.multioutput import (
-    MultiOutputRegressor,
-)
 from liger.tpot.spaces import (
-    Derived,
+    Field,
     Spec,
     N_JOBS,
 )
 
 
 @dataclass(frozen=True, kw_only=True)
-class MultiOutputRegressorSpec(Spec):
-    estimator_cls = MultiOutputRegressor
+class MultiOutputClassifierSpec(Spec):
+    n_jobs: Field | int | None = N_JOBS
 
-    n_jobs: Derived | int = N_JOBS
+
+@dataclass(frozen=True, kw_only=True)
+class MultiOutputRegressorSpec(Spec):
+    n_jobs: Field | int | None = N_JOBS

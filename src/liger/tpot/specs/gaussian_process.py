@@ -18,13 +18,8 @@
 from dataclasses import dataclass
 from typing import Callable
 from numpy.typing import ArrayLike
-from sklearn.gaussian_process import (
-    kernels,
-    GaussianProcessClassifier,
-    GaussianProcessRegressor,
-)
+from sklearn.gaussian_process import kernels
 from liger.tpot.spaces import (
-    Derived,
     Field,
     Spec,
     DEFAULT,
@@ -35,23 +30,19 @@ from liger.tpot.spaces import (
 
 @dataclass(frozen=True, kw_only=True)
 class GaussianProcessClassifierSpec(Spec):
-    estimator_cls = GaussianProcessClassifier
-
     kernel: Field | kernels.Kernel | None = DEFAULT
     optimizer: Field | str | Callable | None = DEFAULT
     n_restarts_optimizer: Field | int = DEFAULT
     max_iter_predict: Field | int = DEFAULT
     warm_start: Field | bool = DEFAULT
     copy_X_train: Field | bool = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     multi_class: Field | str = DEFAULT
-    n_jobs: Derived | int | None = N_JOBS
+    n_jobs: Field | int | None = N_JOBS
 
 
 @dataclass(frozen=True, kw_only=True)
 class GaussianProcessRegressorSpec(Spec):
-    estimator_cls = GaussianProcessRegressor
-
     kernel: Field | kernels.Kernel | None = DEFAULT
     alpha: Field | float | ArrayLike = DEFAULT
     optimizer: Field | str | Callable | None = DEFAULT
@@ -59,4 +50,4 @@ class GaussianProcessRegressorSpec(Spec):
     normalize_y: Field | bool = DEFAULT
     copy_X_train: Field | bool = DEFAULT
     n_targets: Field | int | None = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE

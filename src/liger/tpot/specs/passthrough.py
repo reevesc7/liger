@@ -16,10 +16,9 @@
 
 
 from dataclasses import dataclass
-from liger.sklearn import LgPassthrough
 from liger.tpot.spaces import Spec
 
 
 @dataclass(frozen=True, kw_only=True)
 class LgPassthroughSpec(Spec):
-    estimator_cls = LgPassthrough
+    pass

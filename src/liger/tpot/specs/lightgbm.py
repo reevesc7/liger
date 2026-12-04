@@ -17,12 +17,7 @@
 
 from dataclasses import dataclass
 from typing import Callable
-from lightgbm import (
-    LGBMClassifier,
-    LGBMRegressor,
-)
 from liger.tpot.spaces import (
-    Derived,
     Field,
     Spec,
     DEFAULT,
@@ -33,8 +28,6 @@ from liger.tpot.spaces import (
 
 @dataclass(frozen=True, kw_only=True)
 class LGBMClassifierSpec(Spec):
-    estimator_cls = LGBMClassifier
-
     boosting_type: Field | str = DEFAULT
     num_leaves: Field | int = DEFAULT
     max_depth: Field | int = DEFAULT
@@ -51,16 +44,14 @@ class LGBMClassifierSpec(Spec):
     colsample_bytree: Field | float = DEFAULT
     reg_alpha: Field | float = DEFAULT
     reg_lambda: Field | float = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
-    n_jobs: Derived | int | None = N_JOBS
+    random_state: Field | int | None = RANDOM_STATE
+    n_jobs: Field | int | None = N_JOBS
     importance_type: Field | str = DEFAULT
     verbosity: Field | int = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class LGBMRegressorSpec(Spec):
-    estimator_cls = LGBMRegressor
-
     boosting_type: Field | str = DEFAULT
     num_leaves: Field | int = DEFAULT
     max_depth: Field | int = DEFAULT
@@ -77,7 +68,7 @@ class LGBMRegressorSpec(Spec):
     colsample_bytree: Field | float = DEFAULT
     reg_alpha: Field | float = DEFAULT
     reg_lambda: Field | float = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
-    n_jobs: Derived | int | None = N_JOBS
+    random_state: Field | int | None = RANDOM_STATE
+    n_jobs: Field | int | None = N_JOBS
     importance_type: Field | str = DEFAULT
     verbosity: Field | int = DEFAULT

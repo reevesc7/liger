@@ -18,14 +18,7 @@
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Callable
-from sklearn.svm import (
-    LinearSVC,
-    LinearSVR,
-    SVC,
-    SVR,
-)
 from liger.tpot.spaces import (
-    Derived,
     Field,
     In,
     Is,
@@ -39,7 +32,6 @@ from liger.tpot.spaces import (
 
 @dataclass(frozen=True, kw_only=True)
 class LinearSVCSpec(Spec):
-    estimator_cls = LinearSVC
     gates = MappingProxyType({
         "penalty": Gate(Is("multi_class", "ovr")),
         "loss": Gate(Not("penalty", "l1") & Is("multi_class", "ovr")),
@@ -57,13 +49,12 @@ class LinearSVCSpec(Spec):
     intercept_scaling: Field | float = DEFAULT
     class_weight: Field | str | dict | None = DEFAULT
     verbose: Field | int = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     max_iter: Field | int = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class LinearSVRSpec(Spec):
-    estimator_cls = LinearSVR
     gates = MappingProxyType({
         "intercept_scaling": Gate(Is("fit_intercept", True)),
     })
@@ -76,15 +67,14 @@ class LinearSVRSpec(Spec):
     intercept_scaling: Field | float = DEFAULT
     dual: Field | bool | str = DEFAULT
     verbose: Field | int = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
     max_iter: Field | int = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class SVCSpec(Spec):
-    estimator_cls = SVC
     gates = MappingProxyType({
-        "degree": Gate(In("kernel", frozenset({"poly"}))),
+        "degree": Gate(Is("kernel", "poly")),
         "gamma": Gate(In("kernel", frozenset({"rbf", "poly", "sigmoid"}))),
         "coef0": Gate(In("kernel", frozenset({"poly", "sigmoid"}))),
         "break_ties": Gate(Is("decision_function_shape", "ovr")),
@@ -103,12 +93,11 @@ class SVCSpec(Spec):
     max_iter: Field | int = DEFAULT
     decision_function_shape: Field | str = DEFAULT
     break_ties: Field | bool = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)
 class SVRSpec(Spec):
-    estimator_cls = SVR
     gates = MappingProxyType({
         "degree": Gate(Is("kernel", "poly")),
         "gamma": Gate(In("kernel", frozenset({"rbf", "poly", "sigmoid"}))),

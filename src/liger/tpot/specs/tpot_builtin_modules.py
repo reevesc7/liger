@@ -17,38 +17,7 @@
 
 from dataclasses import dataclass
 from numpy.typing import ArrayLike
-from tpot.builtin_modules import (
-    AddTransformer,
-    ColumnOneHotEncoder,
-    ColumnOrdinalEncoder,
-    EQTransformer,
-    GETransformer,
-    GTTransformer,
-    LETransformer,
-    LTTransformer,
-    MaxTransformer,
-    MinTransformer,
-    mul_neg_1_Transformer,
-    MulTransformer,
-    NETransformer,
-    NTransformer,
-    OneTransformer,
-    PassKBinsDiscretizer,
-    Passthrough,
-    SafeReciprocalTransformer,
-    SkipTransformer,
-    ZeroCount,
-    ZeroTransformer,
-)
-from tpot.builtin_modules.genetic_encoders import (
-    DominantEncoder,
-    HeterosisEncoder,
-    OverDominanceEncoder,
-    RecessiveEncoder,
-    UnderDominanceEncoder,
-)
 from liger.tpot.spaces import (
-    Derived,
     Field,
     Spec,
     DEFAULT,
@@ -58,13 +27,11 @@ from liger.tpot.spaces import (
 
 @dataclass(frozen=True, kw_only=True)
 class AddTransformerSpec(Spec):
-    estimator_cls = AddTransformer
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class ColumnOneHotEncoderSpec(Spec):
-    estimator_cls = ColumnOneHotEncoder
-
     columns: Field | str | list = DEFAULT
     drop: Field | str | ArrayLike | None = DEFAULT
     handle_unknown: Field | str = DEFAULT
@@ -75,8 +42,6 @@ class ColumnOneHotEncoderSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class ColumnOrdinalEncoderSpec(Spec):
-    estimator_cls = ColumnOrdinalEncoder
-
     columns: Field | str | list = DEFAULT
     handle_unknown: Field | str = DEFAULT
     unknown_value: Field | float | int | None = DEFAULT
@@ -87,122 +52,118 @@ class ColumnOrdinalEncoderSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class EQTransformerSpec(Spec):
-    estimator_cls = EQTransformer
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class GETransformerSpec(Spec):
-    estimator_cls = GETransformer
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class GTTransformerSpec(Spec):
-    estimator_cls = GTTransformer
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class LETransformerSpec(Spec):
-    estimator_cls = LETransformer
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class LTTransformerSpec(Spec):
-    estimator_cls = LTTransformer
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class MaxTransformerSpec(Spec):
-    estimator_cls = MaxTransformer
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class MinTransformerSpec(Spec):
-    estimator_cls = MinTransformer
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class mul_neg_1_TransformerSpec(Spec):
-    estimator_cls = mul_neg_1_Transformer
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class MulTransformerSpec(Spec):
-    estimator_cls = MulTransformer
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class NETransformerSpec(Spec):
-    estimator_cls = NETransformer
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class NTransformerSpec(Spec):
-    estimator_cls = NTransformer
-
     n: Field | int
 
 
 @dataclass(frozen=True, kw_only=True)
 class OneTransformerSpec(Spec):
-    estimator_cls = OneTransformer
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class PassthroughSpec(Spec):
-    estimator_cls = Passthrough
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class PassKBinsDiscretizerSpec(Spec):
-    estimator_cls = PassKBinsDiscretizer
-
     n_bins: Field | int | ArrayLike = DEFAULT
     encode: Field | str = DEFAULT
     strategy: Field | str = DEFAULT
     subsample: Field | int | None = DEFAULT
-    random_state: Derived | int | None = RANDOM_STATE
+    random_state: Field | int | None = RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)
 class SafeReciprocalTransformerSpec(Spec):
-    estimator_cls = SafeReciprocalTransformer
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class SkipTransformerSpec(Spec):
-    estimator_cls = SkipTransformer
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class ZeroCountSpec(Spec):
-    estimator_cls = ZeroCount
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class ZeroTransformerSpec(Spec):
-    estimator_cls = ZeroTransformer
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class DominantEncoderSpec(Spec):
-    estimator_cls = DominantEncoder
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class HeterosisEncoderSpec(Spec):
-    estimator_cls = HeterosisEncoder
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class OverDominanceEncoderSpec(Spec):
-    estimator_cls = OverDominanceEncoder
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class RecessiveEncoderSpec(Spec):
-    estimator_cls = RecessiveEncoder
+    pass
 
 
 @dataclass(frozen=True, kw_only=True)
 class UnderDominanceEncoderSpec(Spec):
-    estimator_cls = UnderDominanceEncoder
+    pass
