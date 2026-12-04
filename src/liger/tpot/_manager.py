@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 import json
 import logging
@@ -30,7 +31,6 @@ from tpot import Population
 from tpot.search_spaces.base import SearchSpace
 import liger.config as cfg
 from . import _params as _p, data, paths
-from .spaces.context import SearchSpaceContext
 # /// --- Prevents TPOTEstimator from causing pyright lag --- \\\
 if TYPE_CHECKING:
     class TPOTEstimator:
@@ -58,7 +58,7 @@ warnings.filterwarnings(
 )
 
 
-SearchSpaceFactory = Callable[[SearchSpaceContext], SearchSpace]
+SearchSpaceFactory = Callable[[Mapping[str, Any]], SearchSpace]
 
 
 @dataclass(slots=True)
@@ -318,13 +318,13 @@ class TPOTManager:
             return self.search_space
         if self._x is None:
             self._x = self._init_x()
-        return self.search_space(SearchSpaceContext(
-            n_classes=self._y_class_counts()[0].shape[0],
-            n_samples=self._x.shape[0] // self._safe_cv(),
-            n_features=self._x.shape[1],
-            random_state=self.random_state,
-            n_jobs=self.runtime_params.n_jobs,
-        ))
+        return self.search_space({
+            "n_classes": self._y_class_counts()[0].shape[0],
+            "n_samples": self._x.shape[0] // self._safe_cv(),
+            "n_features": self._x.shape[1],
+            "random_state": self.random_state,
+            "n_jobs": self.runtime_params.n_jobs,
+        })
 
     def _init_tpot(self) -> TPOTEstimator:
         if self._search_space is None:
