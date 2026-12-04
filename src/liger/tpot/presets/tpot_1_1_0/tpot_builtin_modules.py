@@ -50,7 +50,7 @@ MUL_TRANSFORMER = specs.MulTransformerSpec()
 NE_TRANSFORMER = specs.NETransformerSpec()
 
 N_TRANSFORMER = specs.NTransformerSpec(
-    n=searched_f((-1.0e2, 1.0e2)),
+    n=searched_f(-1.0e2, 1.0e2),
 )
 
 ONE_TRANSFORMER = specs.OneTransformerSpec()
@@ -58,9 +58,9 @@ ONE_TRANSFORMER = specs.OneTransformerSpec()
 PASSTHROUGH = specs.PassthroughSpec()
 
 PASS_K_BINS_DISCRETIZER = specs.PassKBinsDiscretizerSpec(
-    n_bins=searched_i((3, 100)),
+    n_bins=searched_i(3, 100),
     encode="onehot-dense",
-    strategy=searched_c(("uniform", "quantile", "kmeans")),
+    strategy=searched_c("uniform", "quantile", "kmeans"),
 )
 
 SAFE_RECIPROCAL_TRANSFORMER = specs.SafeReciprocalTransformerSpec()

@@ -24,9 +24,9 @@ from liger.tpot.specs import ensemble as specs
 
 
 BAGGING_REGRESSOR = specs.BaggingRegressorSpec(
-    n_estimators=searched_i((3, 100)),
-    max_samples=searched_f((0.1, 1.0)),
-    max_features=searched_f((0.1, 1.0)),
-    bootstrap=searched_c((True, False)),
-    bootstrap_features=searched_c((True, False)),
+    n_estimators=searched_i(3, 100),
+    max_samples=searched_f(0.1, 1.0),
+    max_features=searched_f(0.1, 1.0),
+    bootstrap=searched_c(True, False),
+    bootstrap_features=searched_c(True, False),
 )

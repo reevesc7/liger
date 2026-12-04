@@ -23,13 +23,13 @@ from liger.tpot.specs import naive_bayes as specs
 
 
 BERNOULLI_NB = specs.BernoulliNBSpec(
-    alpha=searched_f((1.0e-2, 100.0), log=True),
+    alpha=searched_f(1.0e-2, 100.0, log=True),
     fit_prior=searched_b(),
 )
 
 GAUSSIAN_NB = specs.GaussianNBSpec()
 
 MULTINOMIAL_ND = specs.MultinomialNBSpec(
-    alpha=searched_f((1.0e-3, 100.0), log=True),
+    alpha=searched_f(1.0e-3, 100.0, log=True),
     fit_prior=searched_b(),
 )

@@ -41,8 +41,8 @@ class GaussRBFKernel:
 
 GAUSSIAN_PROCESS_CLASSIFIER = specs.GaussianProcessClassifierSpec(
     kernel=Composed({
-        "length_scale_lo": searched_f((1.0e-10, 1.0e-3), log=True),
-        "length_scale_hi": searched_f((1.0, 1.0e5), log=True),
+        "length_scale_lo": searched_f(1.0e-10, 1.0e-3, log=True),
+        "length_scale_hi": searched_f(1.0, 1.0e5, log=True),
     }, GaussRBFKernel()),
     optimizer="fmin_l_bfgs_b",
     n_restarts_optimizer=10,
@@ -51,10 +51,10 @@ GAUSSIAN_PROCESS_CLASSIFIER = specs.GaussianProcessClassifierSpec(
 
 GAUSSIAN_PROCESS_REGRESSOR = specs.GaussianProcessRegressorSpec(
     kernel=Composed({
-        "length_scale_lo": searched_f((1.0e-10, 1.0e-3), log=True),
-        "length_scale_hi": searched_f((1.0, 1.0e5), log=True),
+        "length_scale_lo": searched_f(1.0e-10, 1.0e-3, log=True),
+        "length_scale_hi": searched_f(1.0, 1.0e5, log=True),
     }, GaussRBFKernel()),
-    alpha=searched_f((1.0e-10, 1.0), log=True),
+    alpha=searched_f(1.0e-10, 1.0, log=True),
     optimizer="fmin_l_bfgs_b",
     n_restarts_optimizer=10,
     normalize_y=True,

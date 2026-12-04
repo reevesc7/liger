@@ -32,31 +32,31 @@ from liger.tpot.specs import impute as specs
 
 ITERATIVE_IMPUTER = specs.IterativeImputerSpec(
     sample_posterior=searched_b(),
-    n_nearest_features=searched_i((1, N_FEATURES)),
-    initial_strategy=searched_c(("mean", "median", "most_frequent", "constant")),
-    imputation_order=searched_c((
+    n_nearest_features=searched_i(1, N_FEATURES),
+    initial_strategy=searched_c("mean", "median", "most_frequent", "constant"),
+    imputation_order=searched_c(
         "ascending",
         "descending",
         "roman",
         "arabic",
         "random",
-    )),
+    ),
 )
 
 ITERATIVE_IMPUTER_WRAPPING = ITERATIVE_IMPUTER.replace(
-    estimator=searched_c((
+    estimator=searched_c(
         ensemble.RandomForestRegressor(),
         linear_model.BayesianRidge(),
         linear_model.Ridge(),
         neighbors.KNeighborsRegressor(),
-    )),
+    ),
 )
 
 KNN_IMPUTER = specs.KNNImputerSpec(
-    n_neighbors=searched_i((1, Derived(lambda c: max(c["n_samples"], 100)))),
-    weights=searched_c(("uniform", "distance"))
+    n_neighbors=searched_i(1, Derived(lambda c: max(c["n_samples"], 100))),
+    weights=searched_c("uniform", "distance")
 )
 
 SIMPLE_IMPUTER = specs.SimpleImputerSpec(
-    strategy=searched_c(("mean", "median", "most_frequent", "constant")),
+    strategy=searched_c("mean", "median", "most_frequent", "constant"),
 )

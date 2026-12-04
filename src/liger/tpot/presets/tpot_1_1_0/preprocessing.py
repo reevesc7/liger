@@ -26,13 +26,13 @@ from liger.tpot.specs import preprocessing as specs
 
 
 BINARIZER = specs.BinarizerSpec(
-    threshold=searched_f((0.0, 1.0)),
+    threshold=searched_f(0.0, 1.0),
 )
 
 K_BINS_DISCRETIZER = specs.KBinsDiscretizerSpec(
-    n_bins=searched_i((3, 100)),
+    n_bins=searched_i(3, 100),
     encode="onehot-dense",
-    strategy=searched_c(("uniform", "quantile", "kmeans")),
+    strategy=searched_c("uniform", "quantile", "kmeans"),
 )
 
 MAX_ABS_SCALER = specs.MaxAbsScalerSpec()
@@ -40,23 +40,23 @@ MAX_ABS_SCALER = specs.MaxAbsScalerSpec()
 MIN_MAX_SCALER = specs.MinMaxScalerSpec()
 
 NORMALIZER = specs.NormalizerSpec(
-    norm=searched_c(("l1", "l2", "max")),
+    norm=searched_c("l1", "l2", "max"),
 )
 
 POLYNOMIAL_FEATURES = specs.PolynomialFeaturesSpec(
-    degree=searched_i((2, 3)),
+    degree=searched_i(2, 3),
     interaction_only=searched_b(),
 )
 
 POWER_TRANSFORMER = specs.PowerTransformerSpec()
 
 QUANTILE_TRANSFORMER = specs.QuantileTransformerSpec(
-    n_quantiles=searched_i((10, N_SAMPLES)),
-    output_distribution=searched_c(("uniform", "normal")),
+    n_quantiles=searched_i(10, N_SAMPLES),
+    output_distribution=searched_c("uniform", "normal"),
 )
 
 ROBUST_SCALER = specs.RobustScalerSpec(
-    quantile_range=(searched_f((0.001, 0.3)), searched_f((0.7, 0.999))),
+    quantile_range=(searched_f(0.001, 0.3), searched_f(0.7, 0.999)),
 )
 
 STANDARD_SCALER = specs.StandarScalerSpec()

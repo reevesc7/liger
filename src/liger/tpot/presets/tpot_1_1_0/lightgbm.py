@@ -23,18 +23,18 @@ from liger.tpot.specs import lightgbm as specs
 
 
 LGBM_CLASSIFIER = specs.LGBMClassifierSpec(
-    boosting_type=searched_c(("gbdt", "dart", "goss")),
-    num_leaves=searched_i((2, 256)),
-    max_depth=searched_i((1, 10)),
-    n_estimators=searched_i((10, 100)),
-    class_weight=searched_c((None, "balanced")),
+    boosting_type=searched_c("gbdt", "dart", "goss"),
+    num_leaves=searched_i(2, 256),
+    max_depth=searched_i(1, 10),
+    n_estimators=searched_i(10, 100),
+    class_weight=searched_c(None, "balanced"),
     verbosity=-1,
 )
 
 LGBM_REGRESSOR = specs.LGBMRegressorSpec(
-    boosting_type=searched_c(("gbdt", "dart", "goss")),
-    num_leaves=searched_i((2, 256)),
-    max_depth=searched_i((1, 10)),
-    n_estimators=searched_i((10, 100)),
+    boosting_type=searched_c("gbdt", "dart", "goss"),
+    num_leaves=searched_i(2, 256),
+    max_depth=searched_i(1, 10),
+    n_estimators=searched_i(10, 100),
     verbosity=-1,
 )

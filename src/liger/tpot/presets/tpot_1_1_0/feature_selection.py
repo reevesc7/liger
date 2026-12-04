@@ -22,21 +22,21 @@ from liger.tpot.specs import feature_selection as specs
 
 
 RFE = specs.RFESpec(
-    step=searched_f((1.0e-4, 1.0)),
+    step=searched_f(1.0e-4, 1.0),
 )
 
 SELECT_FROM_MODEL = specs.SelectFromModelSpec(
-    threshold=searched_f((1.0e-4, 1.0), log=True),
+    threshold=searched_f(1.0e-4, 1.0, log=True),
 )
 
 SELECT_FWE = specs.SelectFweSpec(
-    alpha=searched_f((1.0e-4, 0.05), log=True),
+    alpha=searched_f(1.0e-4, 0.05, log=True),
 )
 
 SELECT_PERCENTILE = specs.SelectPercentileSpec(
-    percentile=searched_f((1.0, 100.0)),
+    percentile=searched_f(1.0, 100.0),
 )
 
 VARIANCE_THRESHOLD = specs.VarianceThresholdSpec(
-    threshold=searched_f((1.0e-4, 0.2), log=True),
+    threshold=searched_f(1.0e-4, 0.2, log=True),
 )

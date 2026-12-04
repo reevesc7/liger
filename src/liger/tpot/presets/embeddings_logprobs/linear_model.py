@@ -22,12 +22,12 @@ from liger.tpot.specs import linear_model as specs
 
 
 LASSO = specs.LassoSpec(
-    alpha=searched_f((1.0e-4, 1.0), log=True),
+    alpha=searched_f(1.0e-4, 1.0, log=True),
     fit_intercept=True,
     tol=0.0001,
 )
 
 LASSO_LARS = specs.LassoLarsSpec(
-    alpha=searched_f((1.0e-4, 1.0), log=True),
-    eps=searched_f((1.0e-5, 1.0e-1), log=True),
+    alpha=searched_f(1.0e-4, 1.0, log=True),
+    eps=searched_f(1.0e-5, 1.0e-1, log=True),
 )

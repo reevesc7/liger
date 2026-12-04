@@ -23,10 +23,10 @@ from liger.tpot.specs import discriminant_analysis as specs
 
 
 LINEAR_DISCRIMINANT_ANALYSIS = specs.LinearDiscriminantAnalysisSpec(
-    solver=searched_c(("svd", "lsqr", "eigen")),
-    shrinkage=searched_f((0.0, 1.0)),
+    solver=searched_c("svd", "lsqr", "eigen"),
+    shrinkage=searched_f(0.0, 1.0),
 )
 
 QUADRATIC_DISCRIMINANT_ANALYSIS = specs.QuadraticDiscriminantAnalysisSpec(
-    reg_param=searched_f((0.0, 1.0)),
+    reg_param=searched_f(0.0, 1.0),
 )

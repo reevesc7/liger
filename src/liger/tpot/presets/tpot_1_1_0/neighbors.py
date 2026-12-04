@@ -24,13 +24,13 @@ from liger.tpot.specs import neighbors as specs
 
 
 K_NEIGHBORS_CLASSIFIER = specs.KNeighborsClassifierSpec(
-    n_neighbors=searched_i((1, Derived(lambda p: min(100, p["n_samples"]))), log=True),
-    weights=searched_c(("uniform", "distance")),
-    p=searched_i((1, 3)),
+    n_neighbors=searched_i(1, Derived(lambda p: min(100, p["n_samples"])), log=True),
+    weights=searched_c("uniform", "distance"),
+    p=searched_i(1, 3),
 )
 
 K_NEIGHBORS_REGRESSOR = specs.KNeighborsRegressorSpec(
-    n_neighbors=searched_i((1, Derived(lambda p: min(100, p["n_samples"])))),
-    weights=searched_c(("uniform", "distance")),
-    p=searched_i((1, 3)),
+    n_neighbors=searched_i(1, Derived(lambda p: min(100, p["n_samples"]))),
+    weights=searched_c("uniform", "distance"),
+    p=searched_i(1, 3),
 )

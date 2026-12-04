@@ -31,26 +31,26 @@ def block(n_layers: int, layers_size: int) -> list[int]:
 
 MLP_CLASSIFIER = specs.MLPClassifierSpec(
     hidden_layer_sizes=Composed({
-        "n_layers": searched_i((1, 3)),
-        "layers_size": searched_i((16, 512)),
+        "n_layers": searched_i(1, 3),
+        "layers_size": searched_i(16, 512),
     }, block),
-    activation=searched_c(("identity", "logistic", "tanh", "relu")),
-    alpha=searched_f((1.0e-4, 1.0e-1), log=True),
-    learning_rate=searched_c(("constant", "invscaling", "adaptive")),
-    learning_rate_init=searched_f((1.0e-4, 1.0e-1), log=True),
+    activation=searched_c("identity", "logistic", "tanh", "relu"),
+    alpha=searched_f(1.0e-4, 1.0e-1, log=True),
+    learning_rate=searched_c("constant", "invscaling", "adaptive"),
+    learning_rate_init=searched_f(1.0e-4, 1.0e-1, log=True),
     early_stopping=searched_b(),
     n_iter_no_change=32,
 )
 
 MLP_REGRESSOR = specs.MLPRegressorSpec(
     hidden_layer_sizes=Composed({
-        "n_layers": searched_i((1, 3)),
-        "layers_size": searched_i((16, 512)),
+        "n_layers": searched_i(1, 3),
+        "layers_size": searched_i(16, 512),
     }, block),
-    activation=searched_c(("tanh", "relu")),
-    alpha=searched_f((1.0e-7, 1.0e-1), log=True),
-    learning_rate=searched_c(("constant", "invscaling", "adaptive")),
-    learning_rate_init=searched_f((1.0e-4, 1.0e-1), log=True),
+    activation=searched_c("tanh", "relu"),
+    alpha=searched_f(1.0e-7, 1.0e-1, log=True),
+    learning_rate=searched_c("constant", "invscaling", "adaptive"),
+    learning_rate_init=searched_f(1.0e-4, 1.0e-1, log=True),
     early_stopping=searched_b(),
     n_iter_no_change=32,
 )

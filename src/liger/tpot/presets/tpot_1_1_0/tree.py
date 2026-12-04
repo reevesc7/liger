@@ -24,22 +24,22 @@ from liger.tpot.specs import tree as specs
 
 
 DECISION_TREE_CLASSIFIER = specs.DecisionTreeClassifierSpec(
-    criterion=searched_c(("gini", "entropy")),
-    max_depth=searched_i((1, Derived(lambda c: min(20, 2 * c["n_features"])))),
-    min_samples_split=searched_i((2, 20)),
-    min_samples_leaf=searched_i((1, 20)),
+    criterion=searched_c("gini", "entropy"),
+    max_depth=searched_i(1, Derived(lambda c: min(20, 2 * c["n_features"]))),
+    min_samples_split=searched_i(2, 20),
+    min_samples_leaf=searched_i(1, 20),
     min_weight_fraction_leaf=0.0,
-    max_features=searched_c((None, "sqrt", "log2")),
-    class_weight=searched_c((None, "balanced")),
+    max_features=searched_c(None, "sqrt", "log2"),
+    class_weight=searched_c(None, "balanced"),
 )
 
 DECISION_TREE_REGRESSOR = specs.DecisionTreeRegressorSpec(
-    criterion=searched_c((
+    criterion=searched_c(
         "friedman_mse",
         "poisson",
         "absolute_error",
         "squared_error",
-    )),
-    min_samples_split=searched_i((2, 21)),
-    min_samples_leaf=searched_i((1, 21)),
+    ),
+    min_samples_split=searched_i(2, 21),
+    min_samples_leaf=searched_i(1, 21),
 )

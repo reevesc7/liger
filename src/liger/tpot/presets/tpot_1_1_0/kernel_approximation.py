@@ -25,7 +25,7 @@ from liger.tpot.specs import kernel_approximation as specs
 
 
 NYSTROEM = specs.NystroemSpec(
-    kernel=searched_c((
+    kernel=searched_c(
         "rbf",
         "cosine",
         "chi2",
@@ -34,12 +34,12 @@ NYSTROEM = specs.NystroemSpec(
         "linear",
         "additive_chi2",
         "sigmoid",
-    )),
-    gamma=searched_f((0.0, 1.0)),
-    n_components=searched_i((1, N_FEATURES)),
+    ),
+    gamma=searched_f(0.0, 1.0),
+    n_components=searched_i(1, N_FEATURES),
 )
 
 RBF_SAMPLER = specs.RBFSamplerSpec(
-    gamma=searched_f((0.0, 1.0)),
-    n_components=searched_i((1, N_FEATURES)),
+    gamma=searched_f(0.0, 1.0),
+    n_components=searched_i(1, N_FEATURES),
 )

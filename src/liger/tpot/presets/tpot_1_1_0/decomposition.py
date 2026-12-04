@@ -25,10 +25,10 @@ from liger.tpot.specs import decomposition as specs
 
 
 FAST_ICA = specs.FastICASpec(
-    n_components=searched_i((1, N_FEATURES)),
-    algorithm=searched_c(("parallel", "deflation")),
+    n_components=searched_i(1, N_FEATURES),
+    algorithm=searched_c("parallel", "deflation"),
 )
 
 PCA = specs.PCASpec(
-    n_components=searched_f((0.5, 0.999)),
+    n_components=searched_f(0.5, 0.999),
 )
