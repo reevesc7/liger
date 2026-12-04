@@ -15,21 +15,21 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from collections.abc import Mapping
 from dataclasses import dataclass, fields, is_dataclass, replace
 from typing import Any, Callable, Iterable, Mapping
 from ConfigSpace import Categorical
 from ConfigSpace.hyperparameters import Constant, Hyperparameter
 from .binding import Binding, ComposedArg, Field, encode_tag, wrap
 from .composers import AsSequence, sequence_tag
-from .context import SearchSpaceContext
 
 
 @dataclass(frozen=True)
-class Composed:
+class Composed(Field):
     parts: Mapping[str, Any]
     combine: Callable[..., Any]
 
-    def bind(self, name: str, context: SearchSpaceContext) -> Binding:
+    def bind(self, name: str, context: Mapping[str, Any]) -> Binding:
         hparams: list[Hyperparameter] = []
         composed_args: list[ComposedArg] = []
         tags: list[str] = []
@@ -50,31 +50,31 @@ class Composed:
 
 
 @dataclass(frozen=True)
-class Const:
+class Const(Field):
     value: Any
 
-    def bind(self, name: str, _context: SearchSpaceContext) -> Binding:
+    def bind(self, name: str, _context: Mapping[str, Any]) -> Binding:
         return Binding((Constant(name, wrap(self.value)),))
 
 
-class Default:
-    def bind(self, _name: str, _context: SearchSpaceContext) -> Binding:
+class Default(Field):
+    def bind(self, _name: str, _context: Mapping[str, Any]) -> Binding:
         return Binding()
 
 
 @dataclass(frozen=True)
-class Derived:
-    func: Callable[[SearchSpaceContext], Any]
+class Derived(Field):
+    func: Callable[[Mapping[str, Any]], Any]
 
     def __call__(self, context) -> Any:
         return self.func(context)
 
-    def bind(self, name: str, context: SearchSpaceContext) -> Binding:
+    def bind(self, name: str, context: Mapping[str, Any]) -> Binding:
         return as_field(self.func(context)).bind(name, context)
 
 
 @dataclass(frozen=True, slots=True)
-class Searched:
+class Searched(Field):
     factory: Callable[..., Hyperparameter]
     kwargs: dict[str, Any]
 
@@ -84,7 +84,7 @@ class Searched:
         object.__setattr__(self, "factory", factory)
         object.__setattr__(self, "kwargs", dict(kwargs))
 
-    def bind(self, name: str, context: SearchSpaceContext) -> Binding:
+    def bind(self, name: str, context: Mapping[str, Any]) -> Binding:
         kwargs = _resolve(self.kwargs, context)
         if self.factory is Categorical:
             kwargs["items"] = tuple(wrap(item) for item in kwargs["items"])
@@ -105,7 +105,7 @@ def as_field(value: Any) -> Field:
     return Const(value)
 
 
-def _resolve_composer(composer: Callable, context: SearchSpaceContext) -> Any:
+def _resolve_composer(composer: Callable, context: Mapping[str, Any]) -> Any:
     if not is_dataclass(composer) or isinstance(composer, type):
         return composer
     replacements = {
@@ -122,7 +122,7 @@ def _rebuild(original: Any, items: Iterable[Any]) -> Any:
     return type(original)(items)
 
 
-def _resolve(value: Any, context: SearchSpaceContext) -> Any:
+def _resolve(value: Any, context: Mapping[str, Any]) -> Any:
     if isinstance(value, Derived):
         return _resolve(value(context), context)
     if isinstance(value, Const):

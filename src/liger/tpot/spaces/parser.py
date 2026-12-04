@@ -21,7 +21,7 @@ from .binding import ComposedArg, unwrap
 
 
 @dataclass(frozen=True)
-class SpecParser:
+class KwargParser:
     composed_args: tuple[ComposedArg, ...] = ()
 
     def __call__(self, kwargs: Mapping[str, Any]) -> dict[str, Any]:

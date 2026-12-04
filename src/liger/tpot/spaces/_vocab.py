@@ -34,16 +34,13 @@ def searched_b(**kwargs: Any) -> Searched:
     return Searched(Categorical, items=(True, False), **kwargs)
 
 
-def searched_c(items: tuple[Any | Derived, ...], **kwargs: Any) -> Searched:
+def searched_c(*items: Any | Derived, **kwargs: Any) -> Searched:
     return Searched(Categorical, items=items, **kwargs)
 
 
-def searched_f(
-    bounds: tuple[float | Derived, float | Derived],
-    **kwargs: Any,
-) -> Searched:
-    return Searched(Float, bounds=bounds, **kwargs)
+def searched_f(lo: float | Derived, hi: float | Derived, **kwargs: Any) -> Searched:
+    return Searched(Float, bounds=(lo, hi), **kwargs)
 
 
-def searched_i(bounds: tuple[int | Derived, int | Derived], **kwargs: Any) -> Searched:
-    return Searched(Integer, bounds=bounds, **kwargs)
+def searched_i(lo: int | Derived, hi: int | Derived, **kwargs: Any) -> Searched:
+    return Searched(Integer, bounds=(lo, hi), **kwargs)

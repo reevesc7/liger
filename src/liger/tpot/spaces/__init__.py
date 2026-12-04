@@ -28,18 +28,18 @@ from ._vocab import (
     searched_i,
 )
 from .binding import Field
-from .context import SearchSpaceContext
+from .builders import estimator, wrapper
 from .fields import Composed, Derived, Searched
-from .gating import (
+from .gating import Gate
+from .rules import (
     AllOf,
     AnyOf,
-    Gate,
     In,
     Is,
     IsInstance,
     Not,
 )
-from .spec import Spec
+from .spec import CompiledSpec, Spec
 
 
 __all__ = [
@@ -54,16 +54,18 @@ __all__ = [
     "searched_f",
     "searched_i",
     "Field",
-    "SearchSpaceContext",
+    "estimator",
+    "wrapper",
     "Composed",
     "Derived",
     "Searched",
+    "Gate",
     "AllOf",
     "AnyOf",
-    "Gate",
     "In",
     "Is",
     "IsInstance",
     "Not",
+    "CompiledSpec",
     "Spec",
 ]

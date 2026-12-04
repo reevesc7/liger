@@ -15,10 +15,10 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any, Callable, Protocol, runtime_checkable
 from ConfigSpace.hyperparameters import Hyperparameter
-from .context import SearchSpaceContext
 
 
 @dataclass(frozen=True)
@@ -44,7 +44,7 @@ class Binding:
 
 @runtime_checkable
 class Field(Protocol):
-    def bind(self, name: str, context: SearchSpaceContext, /) -> Binding: ...
+    def bind(self, name: str, context: Mapping[str, Any], /) -> Binding: ...
 
 
 def wrap(value: Any) -> ValueWrapper:
@@ -57,5 +57,3 @@ def unwrap(value: Any) -> Any:
 
 def encode_tag(name: str, tag: str) -> str:
     return f"{name}_@{tag}"
-
-
