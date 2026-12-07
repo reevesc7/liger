@@ -13,3 +13,25 @@
 #
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
+from ._vocab import (
+    N_CLASSES,
+    N_SAMPLES,
+    N_FEATURES,
+    N_JOBS,
+    RANDOM_STATE,
+    estimator,
+    wrapper,
+)
+
+
+__all__ = [
+    "N_CLASSES",
+    "N_SAMPLES",
+    "N_FEATURES",
+    "N_JOBS",
+    "RANDOM_STATE",
+    "estimator",
+    "wrapper",
+]
