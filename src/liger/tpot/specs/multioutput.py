@@ -16,11 +16,10 @@
 
 
 from dataclasses import dataclass
-from liger.tpot.spaces import (
-    Field,
-    Spec,
-    N_JOBS,
-)
+
+from cfgspec import Field, Spec
+
+from ._vocab import N_JOBS
 
 
 @dataclass(frozen=True, kw_only=True)

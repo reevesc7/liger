@@ -15,10 +15,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.spaces import (
-    searched_c,
-    searched_i,
-)
+from cfgspec import searched_c, searched_i
+
 from liger.tpot.specs import lightgbm as specs
 
 

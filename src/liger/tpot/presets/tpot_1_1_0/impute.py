@@ -20,14 +20,9 @@ from sklearn import (
     linear_model,
     neighbors,
 )
-from liger.tpot.spaces import (
-    Derived,
-    searched_b,
-    searched_c,
-    searched_i,
-    N_FEATURES,
-)
-from liger.tpot.specs import impute as specs
+from cfgspec import Derived, searched_b, searched_c, searched_i
+
+from liger.tpot.specs import impute as specs, N_FEATURES
 
 
 ITERATIVE_IMPUTER = specs.IterativeImputerSpec(
@@ -53,7 +48,7 @@ ITERATIVE_IMPUTER_WRAPPING = ITERATIVE_IMPUTER.replace(
 )
 
 KNN_IMPUTER = specs.KNNImputerSpec(
-    n_neighbors=searched_i(1, Derived(lambda c: max(c["n_samples"], 100))),
+    n_neighbors=searched_i(1, Derived(lambda **c: max(c["n_samples"], 100))),
     weights=searched_c("uniform", "distance")
 )
 

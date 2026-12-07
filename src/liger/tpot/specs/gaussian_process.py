@@ -17,15 +17,12 @@
 
 from dataclasses import dataclass
 from typing import Callable
+
+from cfgspec import DEFAULT, Field, Spec
 from numpy.typing import ArrayLike
 from sklearn.gaussian_process import kernels
-from liger.tpot.spaces import (
-    Field,
-    Spec,
-    DEFAULT,
-    N_JOBS,
-    RANDOM_STATE,
-)
+
+from ._vocab import N_JOBS, RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)

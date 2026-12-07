@@ -16,7 +16,8 @@
 
 
 from types import MappingProxyType
-from liger.tpot.spaces import (
+
+from cfgspec import (
     composers,
     Composed,
     Derived,
@@ -25,6 +26,7 @@ from liger.tpot.spaces import (
     searched_f,
     searched_i,
 )
+
 from liger.tpot.specs import ensemble as specs
 
 
@@ -82,7 +84,7 @@ EXTRA_TREES_REGRESSOR = specs.ExtraTreesRegressorSpec(
 )
 
 GRADIENT_BOOSTING_CLASSIFIER = specs.GradientBoostingClassifierSpec(
-    loss=Derived(lambda c: searched_c(
+    loss=Derived(lambda **c: searched_c(
         "log_loss",
         "exponential",
     ) if c["n_classes"] == 2 else "log_loss"),

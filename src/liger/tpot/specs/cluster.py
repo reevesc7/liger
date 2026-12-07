@@ -18,15 +18,10 @@
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, Callable, Protocol
+
+from cfgspec import DEFAULT, Field, Gate, Spec
+from cfgspec.rules import In, Is
 from numpy.typing import ArrayLike
-from liger.tpot.spaces import (
-    Field,
-    Gate,
-    In,
-    Is,
-    Spec,
-    DEFAULT,
-)
 
 
 class MemoryLike(Protocol):

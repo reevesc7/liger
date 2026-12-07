@@ -15,22 +15,19 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.spaces import (
-    Derived,
-    searched_c,
-    searched_i,
-)
+from cfgspec import Derived, searched_c, searched_i
+
 from liger.tpot.specs import neighbors as specs
 
 
 K_NEIGHBORS_CLASSIFIER = specs.KNeighborsClassifierSpec(
-    n_neighbors=searched_i(1, Derived(lambda p: min(100, p["n_samples"])), log=True),
+    n_neighbors=searched_i(1, Derived(lambda **c: min(100, c["n_samples"])), log=True),
     weights=searched_c("uniform", "distance"),
     p=searched_i(1, 3),
 )
 
 K_NEIGHBORS_REGRESSOR = specs.KNeighborsRegressorSpec(
-    n_neighbors=searched_i(1, Derived(lambda p: min(100, p["n_samples"]))),
+    n_neighbors=searched_i(1, Derived(lambda **c: min(100, c["n_samples"]))),
     weights=searched_c("uniform", "distance"),
     p=searched_i(1, 3),
 )

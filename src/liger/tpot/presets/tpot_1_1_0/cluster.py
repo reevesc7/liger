@@ -15,16 +15,13 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.spaces import (
-    Derived,
-    searched_c,
-    searched_i,
-)
+from cfgspec import Derived, searched_c, searched_i
+
 from liger.tpot.specs import cluster as specs
 
 
 FAST_ICA = specs.FeatureAgglomerationSpec(
-    n_clusters=searched_i(2, Derived(lambda c: min(c["n_features"], 400))),
+    n_clusters=searched_i(2, Derived(lambda **c: min(c["n_features"], 400))),
     metric=searched_c("euclidean", "l1", "l2", "manhattan", "cosine"),
     linkage=searched_c("ward", "complete", "average"),
     pooling_func=searched_c("mean", "median", "max")

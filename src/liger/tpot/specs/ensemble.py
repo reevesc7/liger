@@ -18,18 +18,12 @@
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, Callable, Protocol, Sequence
+
+from cfgspec import DEFAULT, Field, Gate, Spec
+from cfgspec.rules import In, Is, Not
 from numpy.typing import ArrayLike
-from liger.tpot.spaces import (
-    Field,
-    Gate,
-    In,
-    Is,
-    Not,
-    Spec,
-    DEFAULT,
-    N_JOBS,
-    RANDOM_STATE,
-)
+
+from ._vocab import N_JOBS, RANDOM_STATE
 
 
 class EstimatorLike(Protocol):

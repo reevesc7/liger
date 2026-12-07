@@ -18,23 +18,18 @@
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Callable
-from liger.tpot.spaces import (
-    Field,
-    In,
-    Is,
-    Gate,
-    Not,
-    Spec,
-    DEFAULT,
-    RANDOM_STATE,
-)
+
+from cfgspec import DEFAULT, Field, Gate, Spec
+from cfgspec.rules import In, Is
+
+from ._vocab import RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)
 class LinearSVCSpec(Spec):
     gates = MappingProxyType({
         "penalty": Gate(Is("multi_class", "ovr")),
-        "loss": Gate(Not("penalty", "l1") & Is("multi_class", "ovr")),
+        "loss": Gate(Is("penalty", "l2") & Is("multi_class", "ovr")),
         "dual": Gate(Is("multi_class", "ovr")),
         "intercept_scaling": Gate(Is("fit_intercept", True)),
     })

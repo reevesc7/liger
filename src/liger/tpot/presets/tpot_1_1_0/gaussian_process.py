@@ -16,14 +16,11 @@
 
 
 from dataclasses import dataclass
+
 from sklearn.gaussian_process import kernels
-from liger.tpot.spaces import (
-    Composed,
-    Derived,
-    searched_f,
-    N_FEATURES,
-)
-from liger.tpot.specs import gaussian_process as specs
+from cfgspec import Composed, Derived, searched_f
+
+from liger.tpot.specs import gaussian_process as specs, N_FEATURES
 
 
 @dataclass(frozen=True)
@@ -34,7 +31,7 @@ class GaussRBFKernel:
         if not isinstance(self.n_features, int):
             raise TypeError(f"'n_features' was not resolved: {self.n_features}")
         return kernels.RBF(
-            length_scale = [1.0] * self.n_features, # type: ignore
+            length_scale = [1.0] * self.n_features,
             length_scale_bounds=[(length_scale_lo, length_scale_hi)] * self.n_features,
         )
 

@@ -19,16 +19,12 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Callable
+
+from cfgspec import DEFAULT, Field, Gate, Spec
+from cfgspec.rules import Is
 from numpy.typing import ArrayLike
-from liger.tpot.spaces import (
-    Field,
-    Gate,
-    Is,
-    Spec,
-    DEFAULT,
-    N_JOBS,
-    RANDOM_STATE,
-)
+
+from ._vocab import N_JOBS, RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)

@@ -16,13 +16,11 @@
 
 
 from dataclasses import dataclass
+
+from cfgspec import DEFAULT, Field, Spec
 from numpy.typing import ArrayLike
-from liger.tpot.spaces import (
-    Field,
-    Spec,
-    DEFAULT,
-    RANDOM_STATE,
-)
+
+from ._vocab import RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)

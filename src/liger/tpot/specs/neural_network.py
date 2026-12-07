@@ -17,17 +17,12 @@
 
 from dataclasses import dataclass
 from types import MappingProxyType
+
+from cfgspec import DEFAULT, Field, Gate, Spec
+from cfgspec.rules import Gt, In, Is
 from numpy.typing import ArrayLike
-from liger.tpot.spaces import (
-    Field,
-    Gate,
-    In,
-    Is,
-    Not,
-    Spec,
-    DEFAULT,
-    RANDOM_STATE,
-)
+
+from ._vocab import RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -40,7 +35,7 @@ class MLPClassifierSpec(Spec):
         "shuffle": Gate(In("solver", frozenset({"sgd", "adam"}))),
         "random_state": Gate(In("solver", frozenset({"sgd", "adam"}))),
         "momentum": Gate(Is("solver", "sgd")),
-        "nesterovs_momentum": Gate(Is("solver", "sgd") & Not("momentum", 0.0)),
+        "nesterovs_momentum": Gate(Is("solver", "sgd") & Gt("momentum", 0.0)),
         "early_stopping": Gate(In("solver", frozenset({"sgd", "adam"}))),
         "validation_fraction": Gate(In("solver", frozenset({"sgd", "adam"}))
             & Is("early_stopping", True)),
@@ -87,7 +82,7 @@ class MLPRegressorSpec(Spec):
         "shuffle": Gate(In("solver", frozenset({"sgd", "adam"}))),
         "random_state": Gate(In("solver", frozenset({"sgd", "adam"}))),
         "momentum": Gate(Is("solver", "sgd")),
-        "nesterovs_momentum": Gate(Is("solver", "sgd") & Not("momentum", 0.0)),
+        "nesterovs_momentum": Gate(Is("solver", "sgd") & Gt("momentum", 0.0)),
         "early_stopping": Gate(In("solver", frozenset({"sgd", "adam"}))),
         "validation_fraction": Gate(In("solver", frozenset({"sgd", "adam"}))
             & Is("early_stopping", True)),
