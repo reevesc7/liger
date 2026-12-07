@@ -18,15 +18,11 @@
 from dataclasses import dataclass
 from typing import Callable
 from types import MappingProxyType
-from liger.tpot.spaces import (
-    Field,
-    Gate,
-    In,
-    Is,
-    Spec,
-    DEFAULT,
-    N_JOBS,
-)
+
+from cfgspec import DEFAULT, Field, Gate, Spec
+from cfgspec.rules import In, Is
+
+from ._vocab import N_JOBS
 
 
 @dataclass(frozen=True, kw_only=True)

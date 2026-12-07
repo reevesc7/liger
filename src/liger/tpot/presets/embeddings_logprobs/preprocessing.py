@@ -15,12 +15,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.spaces import (
-    Derived,
-    searched_c,
-    searched_f,
-    searched_i,
-)
+from cfgspec import Derived, searched_c, searched_f, searched_i
+
 from liger.tpot.specs import preprocessing as specs
 
 
@@ -37,7 +33,7 @@ NORMALIZER = specs.NormalizerSpec(
 POWER_TRANSFORMER = specs.PowerTransformerSpec()
 
 QUANTILE_TRANSFORMER = specs.QuantileTransformerSpec(
-    n_quantiles=searched_i(10, Derived(lambda c: c["n_samples"])),
+    n_quantiles=searched_i(10, Derived(lambda **c: c["n_samples"])),
     output_distribution=searched_c("uniform", "normal"),
 )
 

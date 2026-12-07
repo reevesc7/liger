@@ -16,10 +16,20 @@
 
 
 import inspect
+
+from cfgspec import CompiledSpec, Derived
 from tpot.search_spaces import SearchSpace
 from tpot.search_spaces.nodes import EstimatorNode
 from tpot.search_spaces.pipelines import WrapperPipeline
-from .spec import CompiledSpec
+
+
+N_CLASSES = Derived(lambda **c: c["n_classes"])
+N_SAMPLES = Derived(lambda **c: c["n_samples"])
+N_FEATURES = Derived(lambda **c: c["n_features"])
+N_JOBS = Derived(lambda **c: c["n_jobs"])
+RANDOM_STATE = Derived(lambda **c: c["random_state"])
+
+
 
 
 def estimator(compiled: CompiledSpec) -> EstimatorNode:
@@ -29,7 +39,7 @@ def estimator(compiled: CompiledSpec) -> EstimatorNode:
         and est_param.default is inspect.Parameter.empty
         and "estimator" not in compiled.space.keys()
     ):
-        raise TypeError(f"{compiled.target.__name__!r} may only wrap an "
+        raise TypeError(f"{compiled.target!r} may only wrap an "
             f"estimator so cannot be {EstimatorNode.__name__!r}")
     return EstimatorNode(compiled.target, compiled.space, compiled.parser)
 
@@ -39,10 +49,10 @@ def wrapper(
     inner_space: SearchSpace,
 ) -> WrapperPipeline:
     if "estimator" not in inspect.signature(compiled.target).parameters:
-        raise TypeError(f"{compiled.target.__name__!r} cannot wrap an estimator")
+        raise TypeError(f"{compiled.target!r} cannot wrap an estimator")
     if compiled.space.get("estimator") is not None:
         raise ValueError("An estimator was passed explicitly to "
-            f"{compiled.target.__name__!r}, so it cannot wrap another")
+            f"{compiled.target!r}, so it cannot wrap another")
     return WrapperPipeline(
         compiled.target, # type: ignore
         compiled.space,

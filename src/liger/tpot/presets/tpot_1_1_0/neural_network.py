@@ -15,13 +15,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.spaces import (
-    Composed,
-    searched_b,
-    searched_c,
-    searched_f,
-    searched_i,
-)
+from cfgspec import Composed, searched_b, searched_c, searched_f, searched_i
+
 from liger.tpot.specs import neural_network as specs
 
 

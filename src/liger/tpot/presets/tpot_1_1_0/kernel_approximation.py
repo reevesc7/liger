@@ -15,13 +15,9 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.spaces import (
-    searched_c,
-    searched_f,
-    searched_i,
-    N_FEATURES,
-)
-from liger.tpot.specs import kernel_approximation as specs
+from cfgspec import searched_c, searched_f, searched_i
+
+from liger.tpot.specs import kernel_approximation as specs, N_FEATURES
 
 
 NYSTROEM = specs.NystroemSpec(

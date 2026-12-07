@@ -17,15 +17,12 @@
 
 from dataclasses import dataclass
 from types import MappingProxyType
+
+from cfgspec import DEFAULT, Field, Gate, Spec
+from cfgspec.rules import Is
 from numpy.typing import ArrayLike
-from liger.tpot.spaces import (
-    Field,
-    Is,
-    Gate,
-    Spec,
-    DEFAULT,
-    RANDOM_STATE,
-)
+
+from ._vocab import RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)

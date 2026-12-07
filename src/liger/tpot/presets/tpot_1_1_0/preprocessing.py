@@ -15,14 +15,9 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.spaces import (
-    searched_b,
-    searched_c,
-    searched_f,
-    searched_i,
-    N_SAMPLES,
-)
-from liger.tpot.specs import preprocessing as specs
+from cfgspec import searched_b, searched_c, searched_f, searched_i
+
+from liger.tpot.specs import preprocessing as specs, N_SAMPLES
 
 
 BINARIZER = specs.BinarizerSpec(

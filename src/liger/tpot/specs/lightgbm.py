@@ -17,13 +17,10 @@
 
 from dataclasses import dataclass
 from typing import Callable
-from liger.tpot.spaces import (
-    Field,
-    Spec,
-    DEFAULT,
-    N_JOBS,
-    RANDOM_STATE,
-)
+
+from cfgspec import DEFAULT, Field, Spec
+
+from ._vocab import N_JOBS, RANDOM_STATE
 
 
 @dataclass(frozen=True, kw_only=True)

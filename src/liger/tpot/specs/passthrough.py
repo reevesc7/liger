@@ -16,7 +16,8 @@
 
 
 from dataclasses import dataclass
-from liger.tpot.spaces import Spec
+
+from cfgspec import Spec
 
 
 @dataclass(frozen=True, kw_only=True)

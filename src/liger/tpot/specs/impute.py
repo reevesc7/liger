@@ -18,17 +18,13 @@
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, Callable, Protocol, runtime_checkable
+
+from cfgspec import DEFAULT, Field, Gate, Spec
+from cfgspec.rules import Is, IsInstance
 from numpy.typing import ArrayLike
 from sklearn.base import BaseEstimator
-from liger.tpot.spaces import (
-    Field,
-    Gate,
-    Is,
-    IsInstance,
-    Spec,
-    DEFAULT,
-    RANDOM_STATE,
-)
+
+from ._vocab import RANDOM_STATE
 
 
 @runtime_checkable

@@ -15,17 +15,14 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.spaces import (
-    Derived,
-    searched_c,
-    searched_i,
-)
+from cfgspec import Derived, searched_c, searched_i
+
 from liger.tpot.specs import tree as specs
 
 
 DECISION_TREE_CLASSIFIER = specs.DecisionTreeClassifierSpec(
     criterion=searched_c("gini", "entropy"),
-    max_depth=searched_i(1, Derived(lambda c: min(20, 2 * c["n_features"]))),
+    max_depth=searched_i(1, Derived(lambda **c: min(20, 2 * c["n_features"]))),
     min_samples_split=searched_i(2, 20),
     min_samples_leaf=searched_i(1, 20),
     min_weight_fraction_leaf=0.0,

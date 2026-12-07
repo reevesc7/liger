@@ -15,10 +15,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from liger.tpot.spaces import (
-    searched_b,
-    searched_f,
-)
+from cfgspec import searched_b, searched_f
+
 from liger.tpot.specs import naive_bayes as specs
 
 
