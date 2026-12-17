@@ -1,4 +1,3 @@
-from collections.abc import Mapping
 import hashlib
 from pathlib import Path
 import random
@@ -184,7 +183,7 @@ def _inner_space(**ctx: Any) -> pl.ChoicePipeline:
     ])
 
 
-def _search_space(**ctx: Mapping[str, Any]) -> pl.GraphSearchPipeline:
+def _search_space(**ctx: Any) -> pl.GraphSearchPipeline:
     return pl.GraphSearchPipeline(
         _root_space(**ctx),
         inner_search_space=_inner_space(**ctx),
