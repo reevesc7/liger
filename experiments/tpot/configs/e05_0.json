@@ -132,7 +132,7 @@
                                             "<INSTANCE>": "ConfigSpace.Categorical",
                                             "name": "kernel",
                                             "items": [
-                                                "polynomial",
+                                                "poly",
                                                 "rbf",
                                                 "laplacian",
                                                 "cosine"
@@ -351,7 +351,7 @@
                                         "<INSTANCE>": "ConfigSpace.Categorical",
                                         "name": "kernel",
                                         "items": [
-                                            "polynomial",
+                                            "poly",
                                             "rbf",
                                             "laplacian",
                                             "cosine"
@@ -597,7 +597,7 @@
                                             "name": "kernel",
                                             "items": [
                                                 "linear",
-                                                "polynomial",
+                                                "poly",
                                                 "rbf"
                                             ]
                                         },
@@ -752,7 +752,7 @@
                                         "name": "kernel",
                                         "items": [
                                             "linear",
-                                            "polynomial",
+                                            "poly",
                                             "rbf",
                                             "laplacian",
                                             "cosine"

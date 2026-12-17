@@ -22,14 +22,14 @@ from tpot.search_spaces import SearchSpace
 from tpot.search_spaces.nodes import EstimatorNode
 from tpot.search_spaces.pipelines import WrapperPipeline
 
-
-N_CLASSES = Derived(lambda **c: c["n_classes"])
-N_SAMPLES = Derived(lambda **c: c["n_samples"])
-N_FEATURES = Derived(lambda **c: c["n_features"])
-N_JOBS = Derived(lambda **c: c["n_jobs"])
-RANDOM_STATE = Derived(lambda **c: c["random_state"])
+from liger.transforms import class_counts
 
 
+N_CLASSES = Derived(lambda y, **_: class_counts(y))
+N_SAMPLES = Derived(lambda X, cv, **_: X.shape[0] * (cv - 1) // cv)
+N_FEATURES = Derived(lambda X, **_: X.shape[1])
+N_JOBS = Derived(lambda n_jobs, **_: n_jobs)
+RANDOM_STATE = Derived(lambda random_state, **_: random_state)
 
 
 def estimator(compiled: CompiledSpec) -> EstimatorNode:
