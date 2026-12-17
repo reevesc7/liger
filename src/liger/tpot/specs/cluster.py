@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, Callable, Protocol
@@ -47,7 +48,9 @@ class FeatureAgglomerationSpec(Spec):
     n_clusters: Field | int | None = DEFAULT
     metric: Field | str | Callable = DEFAULT
     memory: Field | str | MemoryLike | None = DEFAULT
-    connectivity: Field | ArrayLike | Callable | None = DEFAULT
+    connectivity: (
+        Field | Sequence[Field | Sequence[Field | bool]] | ArrayLike | Callable | None
+    ) = DEFAULT
     compute_full_tree: Field | bool | str = DEFAULT
     linkage: Field | str = DEFAULT
     pooling_func: Field | Callable = DEFAULT

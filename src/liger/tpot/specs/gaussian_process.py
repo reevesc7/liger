@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Callable
 
@@ -41,7 +42,7 @@ class GaussianProcessClassifierSpec(Spec):
 @dataclass(frozen=True, kw_only=True)
 class GaussianProcessRegressorSpec(Spec):
     kernel: Field | kernels.Kernel | None = DEFAULT
-    alpha: Field | float | ArrayLike = DEFAULT
+    alpha: Field | float | Sequence[Field | float] | ArrayLike = DEFAULT
     optimizer: Field | str | Callable | None = DEFAULT
     n_restarts_optimizer: Field | int = DEFAULT
     normalize_y: Field | bool = DEFAULT

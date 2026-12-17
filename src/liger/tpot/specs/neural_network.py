@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from types import MappingProxyType
 
@@ -47,7 +48,7 @@ class MLPClassifierSpec(Spec):
         "max_fun": Gate(Is("solver", "lbfgs")),
     })
 
-    hidden_layer_sizes: Field | ArrayLike = DEFAULT
+    hidden_layer_sizes: Field | Sequence[Field | int] | ArrayLike = DEFAULT
     activation: Field | str = DEFAULT
     solver: Field | str = DEFAULT
     alpha: Field | float = DEFAULT
@@ -95,7 +96,7 @@ class MLPRegressorSpec(Spec):
     })
 
     loss: Field | str = DEFAULT
-    hidden_layer_sizes: Field | ArrayLike = DEFAULT
+    hidden_layer_sizes: Field | Sequence[Field | int] | ArrayLike = DEFAULT
     activation: Field | str = DEFAULT
     solver: Field | str = DEFAULT
     alpha: Field | float = DEFAULT

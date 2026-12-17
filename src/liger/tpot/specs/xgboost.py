@@ -73,7 +73,7 @@ class XGBClassifierSpec(Spec):
     validate_parameters: Field | bool = DEFAULT
     enable_categorical: Field | bool = DEFAULT
     feature_types: Field | Sequence[Field | str] = DEFAULT
-    feature_weights: Field | ArrayLike = DEFAULT
+    feature_weights: Field | Sequence[Field | float] | ArrayLike = DEFAULT
     max_cat_to_onehot: Field | int = DEFAULT
     max_cat_threshold: Field | int = DEFAULT
     multi_strategy: Field | str = DEFAULT
@@ -129,7 +129,7 @@ class XGBRegressorSpec(Spec):
     validate_parameters: Field | bool = DEFAULT
     enable_categorical: Field | bool = DEFAULT
     feature_types: Field | Sequence[Field | str] = DEFAULT
-    feature_weights: Field | ArrayLike = DEFAULT
+    feature_weights: Field | Sequence[Field | float] | ArrayLike = DEFAULT
     max_cat_to_onehot: Field | int = DEFAULT
     max_cat_threshold: Field | int = DEFAULT
     multi_strategy: Field | str = DEFAULT

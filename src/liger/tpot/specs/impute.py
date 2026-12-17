@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, Callable, Protocol, runtime_checkable
@@ -49,8 +50,8 @@ class IterativeImputerSpec(Spec):
     fill_value: Field | float | int | str | None = DEFAULT
     imputation_order: Field | str = DEFAULT
     skip_complete: Field | bool = DEFAULT
-    min_value: Field | float | ArrayLike = DEFAULT
-    max_value: Field | float | ArrayLike = DEFAULT
+    min_value: Field | float | Sequence[Field | float] | ArrayLike = DEFAULT
+    max_value: Field | float | Sequence[Field | float] | ArrayLike = DEFAULT
     verbose: Field | int = DEFAULT
     random_state: Field | int | None = RANDOM_STATE
     add_indicator: Field | bool = DEFAULT

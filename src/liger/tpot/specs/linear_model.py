@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, Callable, Iterable, Protocol
@@ -51,7 +52,9 @@ class ElasticNetSpec(Spec):
     alpha: Field | float = DEFAULT
     l1_ratio: Field | float = DEFAULT
     fit_intercept: Field | bool = DEFAULT
-    precompute: Field | bool | ArrayLike = DEFAULT
+    precompute: (
+        Field | bool | Sequence[Field | Sequence[Field | bool]] | ArrayLike
+    ) = DEFAULT
     max_iter: Field | int = DEFAULT
     copy_X: Field | bool = DEFAULT
     tol: Field | float = DEFAULT
@@ -65,9 +68,11 @@ class ElasticNetSpec(Spec):
 class ElasticNetCVSpec(Spec):
     l1_ratio: Field | float | list[Field | float] = DEFAULT
     eps: Field | float = DEFAULT
-    alphas: Field | int | ArrayLike = DEFAULT
+    alphas: Field | int | Sequence[Field | float] | ArrayLike = DEFAULT
     fit_intercept: Field | bool = DEFAULT
-    precompute: Field | bool | str | ArrayLike = DEFAULT
+    precompute: (
+        Field | bool | str | Sequence[Field | Sequence[Field | bool]] | ArrayLike
+    ) = DEFAULT
     max_iter: Field | int = DEFAULT
     tol: Field | float = DEFAULT
     cv: Field | int | CVSplitterLike | Iterable | None = DEFAULT
@@ -83,7 +88,9 @@ class ElasticNetCVSpec(Spec):
 class LarsSpec(Spec):
     fit_intercept: Field | bool = DEFAULT
     verbose: Field | bool | int = DEFAULT
-    precompute: Field | bool | str | ArrayLike = DEFAULT
+    precompute: (
+        Field | bool | str | Sequence[Field | Sequence[Field | bool]] | ArrayLike
+    ) = DEFAULT
     n_nonzero_coefs: Field | float | int = DEFAULT
     eps: Field | float = DEFAULT
     copy_X: Field | bool = DEFAULT
@@ -96,7 +103,9 @@ class LarsSpec(Spec):
 class LassoSpec(Spec):
     alpha: Field | float = DEFAULT
     fit_intercept: Field | bool = DEFAULT
-    precompute: Field | bool | ArrayLike = DEFAULT
+    precompute: (
+        Field | bool | Sequence[Field | Sequence[Field | bool]] | ArrayLike
+    ) = DEFAULT
     copy_X: Field | bool = DEFAULT
     max_iter: Field | int = DEFAULT
     tol: Field | float = DEFAULT
@@ -111,7 +120,9 @@ class LassoLarsSpec(Spec):
     alpha: Field | float = DEFAULT
     fit_intercept: Field | bool = DEFAULT
     verbose: Field | bool | int = DEFAULT
-    precompute: Field | bool | str | ArrayLike = DEFAULT
+    precompute: (
+        Field | bool | str | Sequence[Field | Sequence[Field | bool]] | ArrayLike
+    ) = DEFAULT
     max_iter: Field | int = DEFAULT
     eps: Field | float = DEFAULT
     copy_X: Field | bool = DEFAULT
@@ -166,7 +177,7 @@ class LogisticRegressionSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class RidgeSpec(Spec):
-    alpha: Field | float | ArrayLike = DEFAULT
+    alpha: Field | float | Sequence[Field | float] | ArrayLike = DEFAULT
     fit_intercept: Field | bool = DEFAULT
     copy_X: Field | bool = DEFAULT
     max_iter: Field | int = DEFAULT
@@ -183,7 +194,7 @@ class RidgeCVSpec(Spec):
         "alpha_per_target": Gate(Is("cv", None)),
     })
 
-    alphas: Field | ArrayLike = DEFAULT
+    alphas: Field | Sequence[Field | float] | ArrayLike = DEFAULT
     fit_intercept: Field | bool = DEFAULT
     scoring: Field | str | Callable | None = DEFAULT
     cv: Field | int | CVSplitterLike | Iterable | None = DEFAULT

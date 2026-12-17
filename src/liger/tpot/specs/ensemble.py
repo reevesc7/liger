@@ -15,9 +15,10 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Any, Callable, Protocol, Sequence
+from typing import Any, Callable, Protocol
 
 from cfgspec import DEFAULT, Field, Gate, Spec
 from cfgspec.rules import In, Is, Not
@@ -107,7 +108,7 @@ class ExtraTreesClassifierSpec(Spec):
     class_weight: Field | dict | list[dict] | str | None = DEFAULT
     ccp_alpha: Field | float = DEFAULT
     max_samples: Field | float | int | None = DEFAULT
-    monotonic_cst: Field | ArrayLike | None = DEFAULT
+    monotonic_cst: Field | Sequence[Field | int] | ArrayLike | None = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -134,7 +135,7 @@ class ExtraTreesRegressorSpec(Spec):
     warm_start: Field | bool = DEFAULT
     ccp_alpha: Field | float = DEFAULT
     max_samples: Field | float | int | None = DEFAULT
-    monotonic_cst: Field | ArrayLike | None = DEFAULT
+    monotonic_cst: Field | Sequence[Field | int] | ArrayLike | None = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -212,8 +213,12 @@ class HistGradientBoostingClassifierSpec(Spec):
     l2_regularization: Field | float = DEFAULT
     max_features: Field | float | None = DEFAULT
     max_bins: Field | int = DEFAULT
-    categorical_features: Field | str | ArrayLike | None = DEFAULT
-    monotonic_cst: Field | dict[str, int] | ArrayLike | None = DEFAULT
+    categorical_features: (
+        Field | str | Sequence[Field | bool | int | str] | ArrayLike | None
+    ) = DEFAULT
+    monotonic_cst: (
+        Field | dict[str, int] | Sequence[Field | int] | ArrayLike | None
+    ) = DEFAULT
     interaction_cst: Field | str | Sequence | None = DEFAULT
     warm_start: Field | bool = DEFAULT
     early_stopping: Field | bool | str = DEFAULT
@@ -244,8 +249,12 @@ class HistGradientBoostingRegressorSpec(Spec):
     l2_regularization: Field | float = DEFAULT
     max_features: Field | float | None = DEFAULT
     max_bins: Field | int = DEFAULT
-    categorical_features: Field | str | ArrayLike | None = DEFAULT
-    monotonic_cst: Field | dict[str, int] | ArrayLike | None = DEFAULT
+    categorical_features: (
+        Field | str | Sequence[Field | bool | int | str] | ArrayLike | None
+    ) = DEFAULT
+    monotonic_cst: (
+        Field | dict[str, int] | Sequence[Field | int] | ArrayLike | None
+    ) = DEFAULT
     interaction_cst: Field | str | Sequence | None = DEFAULT
     warm_start: Field | bool = DEFAULT
     early_stopping: Field | bool | str = DEFAULT
@@ -282,7 +291,7 @@ class RandomForestClassifierSpec(Spec):
     class_weight: Field | dict | list[dict] | str | None = DEFAULT
     ccp_alpha: Field | float = DEFAULT
     max_samples: Field | float | int | None = DEFAULT
-    monotonic_cst: Field | ArrayLike | None = DEFAULT
+    monotonic_cst: Field | Sequence[Field | int] | ArrayLike | None = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -309,4 +318,4 @@ class RandomForestRegressorSpec(Spec):
     warm_start: Field | bool = DEFAULT
     ccp_alpha: Field | float = DEFAULT
     max_samples: Field | float | int | None = DEFAULT
-    monotonic_cst: Field | ArrayLike | None = DEFAULT
+    monotonic_cst: Field | Sequence[Field | int] | ArrayLike | None = DEFAULT

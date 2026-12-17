@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from cfgspec import DEFAULT, Field, Spec
@@ -37,7 +38,7 @@ class DecisionTreeClassifierSpec(Spec):
     min_impurity_decrease: Field | float = DEFAULT
     class_weight: Field | str | dict | list[dict] | None = DEFAULT
     ccp_alpha: Field | float = DEFAULT
-    monotonic_cst: Field | ArrayLike | None = DEFAULT
+    monotonic_cst: Field | Sequence[Field | int] | ArrayLike | None = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -53,4 +54,4 @@ class DecisionTreeRegressorSpec(Spec):
     max_leaf_nodes: Field | int | None = DEFAULT
     min_impurity_decrease: Field | float = DEFAULT
     ccp_alpha: Field | float = DEFAULT
-    monotonic_cst: Field | ArrayLike | None = DEFAULT
+    monotonic_cst: Field | Sequence[Field | int] | ArrayLike | None = DEFAULT

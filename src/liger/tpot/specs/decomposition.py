@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Callable
@@ -43,7 +44,9 @@ class FastICASpec(Spec):
     fun_args: Field | dict | None = DEFAULT
     max_iter: Field | int = DEFAULT
     tol: Field | int = DEFAULT
-    w_init: Field | ArrayLike | None = DEFAULT
+    w_init: (
+        Field | Sequence[Field | Sequence[Field | float] | float] | ArrayLike | None
+    )= DEFAULT
     whiten_solver: Field | str = DEFAULT
     random_state: Field | int | None = RANDOM_STATE
 

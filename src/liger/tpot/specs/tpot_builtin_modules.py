@@ -15,7 +15,9 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import Any
 
 from cfgspec import DEFAULT, Field, Spec
 from numpy.typing import ArrayLike
@@ -31,7 +33,7 @@ class AddTransformerSpec(Spec):
 @dataclass(frozen=True, kw_only=True)
 class ColumnOneHotEncoderSpec(Spec):
     columns: Field | str | list = DEFAULT
-    drop: Field | str | ArrayLike | None = DEFAULT
+    drop: Field | str | Sequence[Field | Any] | ArrayLike | None = DEFAULT
     handle_unknown: Field | str = DEFAULT
     sparse_output: Field | bool = DEFAULT
     min_frequency: Field | float | int | None = DEFAULT
@@ -115,7 +117,7 @@ class PassthroughSpec(Spec):
 
 @dataclass(frozen=True, kw_only=True)
 class PassKBinsDiscretizerSpec(Spec):
-    n_bins: Field | int | ArrayLike = DEFAULT
+    n_bins: Field | int | Sequence[Field | int] | ArrayLike = DEFAULT
     encode: Field | str = DEFAULT
     strategy: Field | str = DEFAULT
     subsample: Field | int | None = DEFAULT

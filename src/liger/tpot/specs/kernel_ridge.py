@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Callable
@@ -39,7 +40,7 @@ class KernelRidgeSpec(Spec):
         "coef0": Gate(In("kernel", frozenset({"poly", "polynomial", "sigmoid"}))),
     })
 
-    alpha: Field | float | ArrayLike = DEFAULT
+    alpha: Field | float | Sequence[Field | float] | ArrayLike = DEFAULT
     kernel: Field | str | Callable = DEFAULT
     gamma: Field | float | None = DEFAULT
     degree: Field | float = DEFAULT

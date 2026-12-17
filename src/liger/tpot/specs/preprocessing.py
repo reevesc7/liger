@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from types import MappingProxyType
 
@@ -37,7 +38,7 @@ class KBinsDiscretizerSpec(Spec):
         "quantile_method": Gate(Is("strategy", "quantile")),
     })
 
-    n_bins: Field | int | ArrayLike = DEFAULT
+    n_bins: Field | int | Sequence[Field | int] | ArrayLike = DEFAULT
     encode: Field | str = DEFAULT
     strategy: Field | str = DEFAULT
     quantile_method: Field | str = DEFAULT

@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from cfgspec import DEFAULT, Field, Spec
@@ -23,22 +24,22 @@ from numpy.typing import ArrayLike
 
 @dataclass(frozen=True, kw_only=True)
 class BernoulliNBSpec(Spec):
-    alpha: Field | float | ArrayLike = DEFAULT
+    alpha: Field | float | Sequence[Field | float] | ArrayLike = DEFAULT
     force_alpha: Field | bool = DEFAULT
     binarize: Field | float | None = DEFAULT
     fit_prior: Field | bool = DEFAULT
-    class_prior: Field | ArrayLike | None = DEFAULT
+    class_prior: Field | Sequence[Field | float] | ArrayLike | None = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class GaussianNBSpec(Spec):
-    priors: Field | ArrayLike | None = DEFAULT
+    priors: Field | Sequence[Field | float] | ArrayLike | None = DEFAULT
     var_smoothing: Field | float = DEFAULT
 
 
 @dataclass(frozen=True, kw_only=True)
 class MultinomialNBSpec(Spec):
-    alpha: Field | float | ArrayLike = DEFAULT
+    alpha: Field | float | Sequence[Field | float] | ArrayLike = DEFAULT
     force_alpha: Field | bool = DEFAULT
     fit_prior: Field | bool = DEFAULT
-    class_prior: Field | ArrayLike | None = DEFAULT
+    class_prior: Field | Sequence[Field | float] | ArrayLike | None = DEFAULT

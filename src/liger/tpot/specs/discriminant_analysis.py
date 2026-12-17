@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, Protocol
@@ -37,7 +38,7 @@ class LinearDiscriminantAnalysisSpec(Spec):
 
     solver: Field | str = DEFAULT
     shrinkage: Field | float | str | None = DEFAULT
-    priors: Field | ArrayLike | None = DEFAULT
+    priors: Field | Sequence[Field | float] | ArrayLike | None = DEFAULT
     n_components: Field | int | None = DEFAULT
     store_covariance: Field | bool = DEFAULT
     tol: Field | float = DEFAULT
@@ -53,7 +54,7 @@ class QuadraticDiscriminantAnalysisSpec(Spec):
 
     solver: Field | str = DEFAULT
     shrinkage: Field | float | str | None = DEFAULT
-    priors: Field | ArrayLike | None = DEFAULT
+    priors: Field | Sequence[Field | float] | ArrayLike | None = DEFAULT
     reg_param: Field | float = DEFAULT
     store_covariance: Field | bool = DEFAULT
     tol: Field | float = DEFAULT
