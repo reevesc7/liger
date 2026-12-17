@@ -33,7 +33,11 @@ NORMALIZER = specs.NormalizerSpec(
 POWER_TRANSFORMER = specs.PowerTransformerSpec()
 
 QUANTILE_TRANSFORMER = specs.QuantileTransformerSpec(
-    n_quantiles=searched_i(10, Derived(lambda **c: c["n_samples"])),
+    n_quantiles=searched_i(
+        10,
+        Derived(lambda X, cv, **_: max(11, X.shape[0] * (cv - 1) // cv)),
+        log=True
+    ),
     output_distribution=searched_c("uniform", "normal"),
 )
 

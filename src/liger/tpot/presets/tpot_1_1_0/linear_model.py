@@ -53,9 +53,8 @@ LASSO_LARS = specs.LassoLarsSpec(
 LASSO_LARS_CV = specs.LassoLarsCVSpec()
 
 LOGISTIC_REGRESSION = specs.LogisticRegressionSpec(
-    C=searched_f(0.01, 1.0e5, log=True),
+    alpha=searched_f(1e-2, 1e5, log=True),
     l1_ratio=searched_f(0.0, 1.0),
-    dual=False,
     solver="saga",
     class_weight=searched_c(None, "balanced"),
     max_iter=1000,

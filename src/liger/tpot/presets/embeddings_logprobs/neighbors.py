@@ -21,7 +21,18 @@ from liger.tpot.specs import neighbors as specs
 
 
 K_NEIGHBORS_REGRESSOR = specs.KNeighborsRegressorSpec(
-    n_neighbors=searched_i(1, Derived(lambda **p: min(100, p["n_samples"]))),
+    n_neighbors=searched_i(
+        1,
+        Derived(lambda X, cv, **_: min(100, X.shape[0] * (cv - 1) // cv)),
+    ),
     weights=searched_c("uniform", "distance"),
     p=searched_i(1, 3),
+    metric=searched_c("minkowski", "cosine"),
+)
+
+K_NEIGHBORS_REGRESSOR_LESS_NEIGHBORS = K_NEIGHBORS_REGRESSOR.replace(
+    n_neighbors=searched_i(
+        1,
+        Derived(lambda X, cv, **_: min(80, X.shape[0] * (cv - 1) // cv)),
+    ),
 )
