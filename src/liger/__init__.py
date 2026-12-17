@@ -18,6 +18,7 @@
 from importlib.metadata import version, PackageNotFoundError
 import warnings
 from ._cli import cmd_liger
+from ._types import ToRng
 
 
 try:
@@ -40,4 +41,7 @@ warnings.filterwarnings(
 )
 
 
-__all__ = ["cmd_liger"]
+__all__ = [
+    "cmd_liger",
+    "ToRng",
+]

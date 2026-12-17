@@ -8,6 +8,7 @@ from tpot.search_spaces import nodes as nd, pipelines as pl
 from liger import loaders, pathers, sklearn
 from liger.context import Context
 from liger import tpot as lgtpot
+from liger.tpot.search_space import SearchSpaceContext
 
 
 OUTPUT_DIR = "example_outputs"
@@ -47,17 +48,17 @@ SIMPLE_INNERS = (
 
 def _get_non_null_search_space(
     name: str,
-    params: lgtpot.SearchSpaceParams,
+    context: SearchSpaceContext,
 ) -> SearchSpace:
-    space = get_search_space(name, **params)
+    space = get_search_space(name, **context)
     if space is None:
         raise ValueError("Received invalid node name")
     return space
 
 
-def _root_space(params: lgtpot.SearchSpaceParams) -> pl.ChoicePipeline:
-    spaces = [_get_non_null_search_space(name, params) for name in SIMPLE_ROOTS]
-    knn_space = _get_non_null_search_space("KNeighborsRegressor", params)
+def _root_space(context: SearchSpaceContext) -> pl.ChoicePipeline:
+    spaces = [_get_non_null_search_space(name, context) for name in SIMPLE_ROOTS]
+    knn_space = _get_non_null_search_space("KNeighborsRegressor", context)
     bag_knn_space = pl.WrapperPipeline(
         ensemble.BaggingRegressor,
         CfgSpace(space=[
@@ -66,7 +67,7 @@ def _root_space(params: lgtpot.SearchSpaceParams) -> pl.ChoicePipeline:
             Float("max_features", (0.1, 1.0)),
             Categorical("bootstrap", [True, False]),
             Categorical("bootstrap_features", [True, False]),
-            Categorical("random_state", [params["random_state"]]),
+            Categorical("random_state", [context["random_state"]]),
         ]),
         estimator_search_space=knn_space,
     )
@@ -75,8 +76,8 @@ def _root_space(params: lgtpot.SearchSpaceParams) -> pl.ChoicePipeline:
     return pl.ChoicePipeline(spaces)
 
 
-def _inner_space(params: lgtpot.SearchSpaceParams) -> pl.ChoicePipeline:
-    spaces = [_get_non_null_search_space(name, params) for name in SIMPLE_INNERS]
+def _inner_space(context: SearchSpaceContext) -> pl.ChoicePipeline:
+    spaces = [_get_non_null_search_space(name, context) for name in SIMPLE_INNERS]
     spaces.append(nd.EstimatorNode(
         decomposition.TruncatedSVD,
         CfgSpace(space=[
@@ -84,7 +85,7 @@ def _inner_space(params: lgtpot.SearchSpaceParams) -> pl.ChoicePipeline:
             Categorical("algorithm", ("arpack", "randomized")),
             Integer("n_iter", (2, 8)),
             Integer("n_oversamples", (1, 30)),
-            Categorical("random_state", [params["random_state"]]),
+            Categorical("random_state", [context["random_state"]]),
         ]),
     ))
     spaces.append(nd.EstimatorNode(
@@ -100,18 +101,18 @@ def _inner_space(params: lgtpot.SearchSpaceParams) -> pl.ChoicePipeline:
                 "sigmoid",
             ]),
             Float("gamma", (0.0, 1.0)),
-            Integer("n_components", (1, params["n_features"])),
-            Categorical("random_state", [params["random_state"]]),
+            Integer("n_components", (1, context["n_features"])),
+            Categorical("random_state", [context["random_state"]]),
         ]),
     ))
     spaces.append(nd.EstimatorNode(sklearn.LgPassthrough, CfgSpace()))
     return pl.ChoicePipeline(spaces)
 
 
-def _search_space(params: lgtpot.SearchSpaceParams) -> pl.GraphSearchPipeline:
+def _search_space(context: SearchSpaceContext) -> pl.GraphSearchPipeline:
     return pl.GraphSearchPipeline(
-        _root_space(params),
-        inner_search_space=_inner_space(params),
+        _root_space(context),
+        inner_search_space=_inner_space(context),
     )
 
 

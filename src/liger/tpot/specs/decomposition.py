@@ -1,0 +1,89 @@
+# liger - Helper functions for the Likert General Regressor project
+# Copyright (C) 2024  Chris Reeves
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
+from collections.abc import Sequence
+from dataclasses import dataclass
+from types import MappingProxyType
+from typing import Callable
+
+from cfgspec import DEFAULT, Field, Gate, Spec
+from cfgspec.rules import In, Is
+from numpy.typing import ArrayLike
+
+from ._vocab import RANDOM_STATE
+
+
+@dataclass(frozen=True, kw_only=True)
+class FastICASpec(Spec):
+    activations = MappingProxyType({
+        "whiten_solver": Gate(In("whiten", frozenset({
+            True,
+            "arbitrary-variance",
+            "unit-variance",
+        }))),
+    })
+
+    n_components: Field | int | None = DEFAULT
+    algorithm: Field | str = DEFAULT
+    whiten: Field | str = DEFAULT
+    fun: Field | Callable | str = DEFAULT
+    fun_args: Field | dict | None = DEFAULT
+    max_iter: Field | int = DEFAULT
+    tol: Field | int = DEFAULT
+    w_init: (
+        Field | Sequence[Field | Sequence[Field | float] | float] | ArrayLike | None
+    )= DEFAULT
+    whiten_solver: Field | str = DEFAULT
+    random_state: Field | int | None = RANDOM_STATE
+
+
+@dataclass(frozen=True, kw_only=True)
+class PCASpec(Spec):
+    activations = MappingProxyType({
+        "tol": Gate(Is("svd_solver", "arpack")),
+        "iterated_power": Gate(Is("svd_solver", "randomized")),
+        "n_oversamples": Gate(Is("svd_solver", "randomized")),
+        "power_iteration_normalizer": Gate(Is("svd_solver", "randomized")),
+    })
+
+    n_components: Field | int | float | str | None = DEFAULT
+    copy: Field | bool = DEFAULT
+    whiten: Field | bool = DEFAULT
+    svd_solver: Field | str = DEFAULT
+    tol: Field | float = DEFAULT
+    iterated_power: Field | int | str = DEFAULT
+    n_oversamples: Field | int = DEFAULT
+    power_iteration_normalizer: Field | str = DEFAULT
+    random_state: Field | int | None = RANDOM_STATE
+
+
+@dataclass(frozen=True, kw_only=True)
+class TruncatedSVDSpec(Spec):
+    activations = MappingProxyType({
+        "n_iter": Gate(Is("svd_solver", "randomized")),
+        "n_oversamples": Gate(Is("svd_solver", "randomized")),
+        "power_iteration_normalizer": Gate(Is("svd_solver", "randomized")),
+        "tol": Gate(Is("svd_solver", "arpack")),
+    })
+
+    n_components: Field | int = DEFAULT
+    algorithm: Field | str = DEFAULT
+    n_iter: Field | int = DEFAULT
+    n_oversamples: Field | int = DEFAULT
+    power_iteration_normalizer: Field | str = DEFAULT
+    random_state: Field | int | None = RANDOM_STATE
+    tol: Field | float = DEFAULT

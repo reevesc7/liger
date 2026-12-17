@@ -15,17 +15,27 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from typing import Protocol, TypedDict
-from tpot.search_spaces.base import SearchSpace
+from cfgspec import searched_f
+
+from liger.tpot.specs import feature_selection as specs
 
 
-class SearchSpaceParams(TypedDict):
-    n_classes: int
-    n_samples: int
-    n_features: int
-    random_state: int | None
-    n_jobs: int
+RFE = specs.RFESpec(
+    step=searched_f(1.0e-4, 1.0),
+)
 
+SELECT_FROM_MODEL = specs.SelectFromModelSpec(
+    threshold=searched_f(1.0e-4, 1.0, log=True),
+)
 
-class SearchSpaceFactory(Protocol):
-    def __call__(self, params: SearchSpaceParams) -> SearchSpace: ...
+SELECT_FWE = specs.SelectFweSpec(
+    alpha=searched_f(1.0e-4, 0.05, log=True),
+)
+
+SELECT_PERCENTILE = specs.SelectPercentileSpec(
+    percentile=searched_f(1.0, 100.0),
+)
+
+VARIANCE_THRESHOLD = specs.VarianceThresholdSpec(
+    threshold=searched_f(1.0e-4, 0.2, log=True),
+)

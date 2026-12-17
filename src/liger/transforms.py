@@ -15,10 +15,14 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+from collections.abc import Sequence
+
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 import pandas as pd
 from scipy import special
+from scipy.sparse import sparray, spmatrix
+from sklearn.utils.multiclass import type_of_target
 
 
 def linear_projection(
@@ -109,6 +113,21 @@ def mean_center(
 ) -> NDArray[np.float64]:
     x = np.asarray(x, dtype=np.float64)
     return x - np.mean(x, axis, keepdims=True)
+
+
+def class_counts(x: ArrayLike | pd.DataFrame | sparray | spmatrix) -> pd.Series:
+    target_type = type_of_target(x)
+    if target_type != "multilabel-indicator":
+        x = np.asarray(x).ravel()
+        classes, counts = np.unique(x, return_counts=True)
+        return pd.Series(counts, index=classes)
+    if not isinstance(x, (pd.DataFrame, sparray, spmatrix)):
+        x = np.asarray(x)
+    if not hasattr(x, "shape") or not isinstance(x.shape, Sequence):
+        raise TypeError(f"{type(x).__name__!r} has no tuple attribute 'shape'")
+    classes = x.columns if isinstance(x, pd.DataFrame) else np.arange(x.shape[1])
+    counts = (np.ones(x.shape[0], np.int64) @ x).ravel()
+    return pd.Series(counts, index=classes)
 
 
 def apply_passthrough(
