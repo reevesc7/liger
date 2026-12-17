@@ -278,53 +278,20 @@ class TPOTManager:
             return y
         return np.asarray(y)
 
-    def _y_class_counts(self) -> tuple[NDArray, NDArray]:
-        if self._y is None:
-            self._y = self._init_y()
-        y = self._y
-        target_type = type_of_target(y)
-        if target_type == "multilabel-indicator":
-            if not isinstance(y, spmatrix):
-                y = np.asarray(y)
-            counts = np.asarray(np.ones(y.shape[0], "Int16") @ y).ravel()
-            labels = np.arange(y.shape[1])
-        else:
-            y = np.asarray(self._y).ravel()
-            labels, counts = np.unique(y, return_counts=True)
-        return labels, counts
-
-    def _safe_cv(self) -> int:
-        if self._y is None:
-            self._y = self._init_y()
-        if self.classification:
-            class_counts = self._y_class_counts()[1]
-            if class_counts.size == 1:
-                max_cv = int(class_counts[0])
-            else:
-                max_cv = int(np.sort(class_counts)[-2])
-        else:
-            max_cv = self._y.shape[0]
-        if self.eval_params.cv > max_cv:
-            self._log((
-                f"Provided cv value {self.eval_params.cv} "
-                    "is greater than the dataset allows; "
-                    f"using max allowed by dataset: {max_cv}"
-            ), logging.WARNING)
-            return max_cv
-        return self.eval_params.cv
-
     def _init_search_space(self) -> str | SearchSpace:
         if isinstance(self.search_space, (str, SearchSpace)):
             return self.search_space
         if self._x is None:
             self._x = self._init_x()
-        return self.search_space({
-            "n_classes": self._y_class_counts()[0].shape[0],
-            "n_samples": self._x.shape[0] // self._safe_cv(),
-            "n_features": self._x.shape[1],
-            "random_state": self.random_state,
-            "n_jobs": self.runtime_params.n_jobs,
-        })
+        if self._y is None:
+            self._y = self._init_y()
+        return self.search_space(
+            X=self._x,
+            y=self._y,
+            cv=self.eval_params.cv,
+            n_jobs=self.runtime_params.n_jobs,
+            random_state=self.random_state,
+        )
 
     def _init_tpot(self) -> TPOTEstimator:
         if self._search_space is None:
@@ -332,7 +299,7 @@ class TPOTManager:
         return TPOTEstimator(
             search_space=self._search_space,
             classification=self.classification,
-            cv=self._safe_cv(),
+            cv=self.eval_params.cv,
             periodic_checkpoint_folder=self.output_dir_,
             verbose=self.verbose,
             random_state=self.random_state,
