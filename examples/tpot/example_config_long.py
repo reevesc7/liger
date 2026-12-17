@@ -1,14 +1,89 @@
 import hashlib
 from pathlib import Path
-from ConfigSpace import ConfigurationSpace as CfgSpace, Categorical, Float, Integer
-from sklearn import decomposition, ensemble, kernel_approximation, metrics
-from tpot.search_spaces import SearchSpace
-from tpot.config import get_search_space
-from tpot.search_spaces import nodes as nd, pipelines as pl
-from liger import loaders, pathers, sklearn
+from typing import Any
+
+from liger import loaders, pathers, tpot as lgtpot
 from liger.context import Context
-from liger import tpot as lgtpot
-from liger.tpot.search_space import SearchSpaceContext
+from liger.sklearn import LgPassthrough
+from liger.tpot.presets.embeddings_logprobs.cluster import (
+    FEATURE_AGGLOMERATION,
+)
+from liger.tpot.presets.embeddings_logprobs.decomposition import (
+    FAST_ICA,
+    PCA as PCA_PRESET,
+    TRUNCATED_SVD,
+)
+from liger.tpot.presets.embeddings_logprobs.ensemble import (
+    BAGGING_REGRESSOR as BAG,
+)
+from liger.tpot.presets.embeddings_logprobs.kernel_approximation import (
+    NYSTROEM,
+    RBF_SAMPLER,
+)
+from liger.tpot.presets.embeddings_logprobs.linear_model import (
+    BAYESIAN_RIDGE,
+    ELASTIC_NET,
+    LASSO,
+    LASSO_LARS,
+    RIDGE_CV,
+)
+from liger.tpot.presets.embeddings_logprobs.neighbors import (
+    K_NEIGHBORS_REGRESSOR as KNN,
+)
+from liger.tpot.presets.embeddings_logprobs.passthrough import (
+    PASSTHROUGH,
+)
+from liger.tpot.presets.embeddings_logprobs.preprocessing import (
+    BINARIZER,
+    MAX_ABS_SCALER,
+    MIN_MAX_SCALER,
+    NORMALIZER,
+    POWER_TRANSFORMER,
+    QUANTILE_TRANSFORMER,
+    ROBUST_SCALER,
+    STANDARD_SCALER,
+)
+from liger.tpot.specs import (
+    estimator as est,
+    wrapper as wrp,
+)
+from sklearn import metrics
+from sklearn.cluster import (
+    FeatureAgglomeration,
+)
+from sklearn.decomposition import (
+    FastICA,
+    PCA,
+    TruncatedSVD,
+)
+from sklearn.ensemble import (
+    BaggingRegressor,
+)
+from sklearn.kernel_approximation import (
+    Nystroem,
+    RBFSampler,
+)
+from sklearn.linear_model import (
+    BayesianRidge,
+    ElasticNet,
+    Lasso,
+    LassoLars,
+    RidgeCV,
+)
+from sklearn.neighbors import (
+    KNeighborsRegressor,
+)
+from sklearn.preprocessing import (
+    Binarizer,
+    MaxAbsScaler,
+    MinMaxScaler,
+    Normalizer,
+    PowerTransformer,
+    QuantileTransformer,
+    RobustScaler,
+    StandardScaler,
+)
+from tpot.search_spaces import pipelines as pl
 
 
 OUTPUT_DIR = "example_outputs"
@@ -26,93 +101,45 @@ SEGMENT_GENS = 3
 TOTAL_GENS = 10
 EARLY_STOP = 3
 
-SIMPLE_ROOTS = (
-    "Lasso",
-    "LassoLars",
-)
-SIMPLE_INNERS = (
-    "FeatureAgglomeration",
-    "FastICA",
-    "PCA",
-    "RBFSampler",
-    "Binarizer",
-    "MaxAbsScaler",
-    "MinMaxScaler",
-    "Normalizer",
-    "PowerTransformer",
-    "QuantileTransformer",
-    "RobustScaler",
-    "StandardScaler",
-)
+
+def _root_space(**ctx: Any) -> pl.ChoicePipeline:
+    bag = BAG.compile(BaggingRegressor, **ctx)
+    knn = est(KNN.compile(KNeighborsRegressor, **ctx))
+    return pl.ChoicePipeline([
+        wrp(bag, knn),
+        est(RIDGE_CV.compile(RidgeCV, **ctx)),
+        est(BAYESIAN_RIDGE.compile(BayesianRidge, **ctx)),
+        est(ELASTIC_NET.compile(ElasticNet, **ctx)),
+        est(LASSO.compile(Lasso, **ctx)),
+        est(LASSO_LARS.compile(LassoLars, **ctx)),
+        est(KNN.compile(KNeighborsRegressor, **ctx)),
+    ])
 
 
-def _get_non_null_search_space(
-    name: str,
-    context: SearchSpaceContext,
-) -> SearchSpace:
-    space = get_search_space(name, **context)
-    if space is None:
-        raise ValueError("Received invalid node name")
-    return space
+def _inner_space(**ctx: Any) -> pl.ChoicePipeline:
+    return pl.ChoicePipeline([
+        est(FEATURE_AGGLOMERATION.compile(FeatureAgglomeration, **ctx)),
+        est(FAST_ICA.compile(FastICA, **ctx)),
+        est(PCA_PRESET.compile(PCA, **ctx)),
+        est(TRUNCATED_SVD.compile(TruncatedSVD, **ctx)),
+        est(NYSTROEM.compile(Nystroem, **ctx)),
+        est(RBF_SAMPLER.compile(RBFSampler, **ctx)),
+        est(BINARIZER.compile(Binarizer, **ctx)),
+        est(MAX_ABS_SCALER.compile(MaxAbsScaler, **ctx)),
+        est(MIN_MAX_SCALER.compile(MinMaxScaler, **ctx)),
+        est(NORMALIZER.compile(Normalizer, **ctx)),
+        est(POWER_TRANSFORMER.compile(PowerTransformer, **ctx)),
+        est(QUANTILE_TRANSFORMER.compile(QuantileTransformer, **ctx)),
+        est(ROBUST_SCALER.compile(RobustScaler, **ctx)),
+        est(STANDARD_SCALER.compile(StandardScaler, **ctx)),
+        est(PASSTHROUGH.compile(LgPassthrough)),
+    ])
 
 
-def _root_space(context: SearchSpaceContext) -> pl.ChoicePipeline:
-    spaces = [_get_non_null_search_space(name, context) for name in SIMPLE_ROOTS]
-    knn_space = _get_non_null_search_space("KNeighborsRegressor", context)
-    bag_knn_space = pl.WrapperPipeline(
-        ensemble.BaggingRegressor,
-        CfgSpace(space=[
-            Integer("n_estimators", (3, 100)),
-            Float("max_samples", (0.1, 1.0)),
-            Float("max_features", (0.1, 1.0)),
-            Categorical("bootstrap", [True, False]),
-            Categorical("bootstrap_features", [True, False]),
-            Categorical("random_state", [context["random_state"]]),
-        ]),
-        estimator_search_space=knn_space,
-    )
-    spaces.append(bag_knn_space)
-    spaces.append(knn_space)
-    return pl.ChoicePipeline(spaces)
-
-
-def _inner_space(context: SearchSpaceContext) -> pl.ChoicePipeline:
-    spaces = [_get_non_null_search_space(name, context) for name in SIMPLE_INNERS]
-    spaces.append(nd.EstimatorNode(
-        decomposition.TruncatedSVD,
-        CfgSpace(space=[
-            Integer("n_components", (1, 200)),
-            Categorical("algorithm", ("arpack", "randomized")),
-            Integer("n_iter", (2, 8)),
-            Integer("n_oversamples", (1, 30)),
-            Categorical("random_state", [context["random_state"]]),
-        ]),
-    ))
-    spaces.append(nd.EstimatorNode(
-        kernel_approximation.Nystroem,
-        CfgSpace(space=[
-            Categorical("kernel", [
-                "rbf",
-                "cosine",
-                "laplacian",
-                "polynomial",
-                "poly",
-                "linear",
-                "sigmoid",
-            ]),
-            Float("gamma", (0.0, 1.0)),
-            Integer("n_components", (1, context["n_features"])),
-            Categorical("random_state", [context["random_state"]]),
-        ]),
-    ))
-    spaces.append(nd.EstimatorNode(sklearn.LgPassthrough, CfgSpace()))
-    return pl.ChoicePipeline(spaces)
-
-
-def _search_space(context: SearchSpaceContext) -> pl.GraphSearchPipeline:
+def _search_space(**ctx: Any) -> pl.GraphSearchPipeline:
     return pl.GraphSearchPipeline(
-        _root_space(context),
-        inner_search_space=_inner_space(context),
+        _root_space(**ctx),
+        inner_search_space=_inner_space(**ctx),
     )
 
 
