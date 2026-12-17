@@ -48,6 +48,22 @@ class ARDRegressionSpec(Spec):
 
 
 @dataclass(frozen=True, kw_only=True)
+class BayesianRidgeSpec(Spec):
+    max_iter: Field | int = DEFAULT
+    tol: Field | float = DEFAULT
+    alpha_1: Field | float = DEFAULT
+    alpha_2: Field | float = DEFAULT
+    lambda_1: Field | float = DEFAULT
+    lambda_2: Field | float = DEFAULT
+    alpha_init: Field | float | None = DEFAULT
+    lambda_init: Field | float | None = DEFAULT
+    compute_score: Field | bool = DEFAULT
+    fit_intercept: Field | bool = DEFAULT
+    copy_X: Field | bool = DEFAULT
+    verbose: Field | bool = DEFAULT
+
+
+@dataclass(frozen=True, kw_only=True)
 class ElasticNetSpec(Spec):
     alpha: Field | float = DEFAULT
     l1_ratio: Field | float = DEFAULT
