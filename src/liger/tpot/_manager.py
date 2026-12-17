@@ -15,7 +15,6 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from collections.abc import Mapping
 from dataclasses import dataclass, field
 import json
 import logging
@@ -26,7 +25,6 @@ import numpy as np
 from numpy.typing import ArrayLike, NDArray
 import pandas as pd
 from scipy.sparse import spmatrix
-from sklearn.utils.multiclass import type_of_target
 from tpot import Population
 from tpot.search_spaces.base import SearchSpace
 import liger.config as cfg
@@ -58,9 +56,6 @@ warnings.filterwarnings(
 )
 
 
-SearchSpaceFactory = Callable[[Mapping[str, Any]], SearchSpace]
-
-
 @dataclass(slots=True)
 class TPOTManager:
     output_dir: str | Path
@@ -69,7 +64,7 @@ class TPOTManager:
     _x: NDArray | pd.DataFrame | spmatrix | None = field(default=None, init=False)
     y: ArrayLike | spmatrix | Callable[[], ArrayLike | spmatrix]
     _y: NDArray | pd.DataFrame | spmatrix | None = field(default=None, init=False)
-    search_space: str | SearchSpace | SearchSpaceFactory
+    search_space: str | SearchSpace | Callable[..., SearchSpace]
     _search_space: str | SearchSpace | None = field(default=None, init=False)
     classification: bool
     objectives: Iterable[_p.Objective]
