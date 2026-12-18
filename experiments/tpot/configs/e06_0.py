@@ -5,49 +5,56 @@ from typing import Any
 
 from liger import loaders, pathers, tpot as lgtpot
 from liger.context import Context
-from liger.sklearn import LgPassthrough
-from liger.tpot.presets.embeddings_logprobs.cross_decomposition import (
+from liger.tpot.specs import (
+    estimator as est,
+    wrapper as wrp,
+)
+from sklearn import metrics
+from tpot.search_spaces import pipelines as pl
+
+# Regressors
+from liger.tpot.presets.embeddings_logprobs import (
     PLS_REGRESSION as PLS,
-)
-from liger.tpot.presets.embeddings_logprobs.cluster import (
-    FEATURE_AGGLOMERATION,
-)
-from liger.tpot.presets.embeddings_logprobs.decomposition import (
-    FAST_ICA,
-    PCA as PCA_PRESET,
-    TRUNCATED_SVD,
-)
-from liger.tpot.presets.embeddings_logprobs.ensemble import (
     BAGGING_REGRESSOR as BAG,
     BAGGING_REGRESSOR_MORE_SAMPLES as BAG_G_SAMPLES,
     BAGGING_REGRESSOR_LESS_ESTIMATORS as BAG_L_EST,
     HIST_GRADIENT_BOOSTING_REGRESSOR as HGB,
-)
-from liger.tpot.presets.embeddings_logprobs.kernel_approximation import (
-    NYSTROEM,
-    RBF_SAMPLER,
-)
-from liger.tpot.presets.embeddings_logprobs.kernel_ridge import (
     KERNEL_RIDGE,
-)
-from liger.tpot.presets.embeddings_logprobs.linear_model import (
     BAYESIAN_RIDGE,
     ELASTIC_NET,
     LASSO,
     LASSO_LARS,
     RIDGE_CV,
-)
-from liger.tpot.presets.embeddings_logprobs.neighbors import (
     K_NEIGHBORS_REGRESSOR as KNN,
     K_NEIGHBORS_REGRESSOR_LESS_NEIGHBORS as KNN_L_NEI,
-)
-from liger.tpot.presets.embeddings_logprobs.neural_network import (
     MLP_REGRESSOR as MLP,
+    LINEAR_SVR,
+    SVR as SVR_PRESET,
+    SVR_NO_LINEAR,
 )
-from liger.tpot.presets.embeddings_logprobs.passthrough import (
+from sklearn.cross_decomposition import PLSRegression
+from sklearn.ensemble import BaggingRegressor, HistGradientBoostingRegressor
+from sklearn.kernel_ridge import KernelRidge
+from sklearn.linear_model import (
+    BayesianRidge,
+    ElasticNet,
+    Lasso,
+    LassoLars,
+    RidgeCV,
+)
+from sklearn.neighbors import KNeighborsRegressor
+from sklearn.neural_network import MLPRegressor
+from sklearn.svm import LinearSVR, SVR
+
+# Transformers
+from liger.tpot.presets.embeddings_logprobs import (
+    FEATURE_AGGLOMERATION,
+    FAST_ICA,
+    PCA as PCA_PRESET,
+    TRUNCATED_SVD,
+    NYSTROEM,
+    RBF_SAMPLER,
     PASSTHROUGH,
-)
-from liger.tpot.presets.embeddings_logprobs.preprocessing import (
     BINARIZER,
     MAX_ABS_SCALER,
     MIN_MAX_SCALER,
@@ -57,51 +64,10 @@ from liger.tpot.presets.embeddings_logprobs.preprocessing import (
     ROBUST_SCALER,
     STANDARD_SCALER,
 )
-from liger.tpot.presets.embeddings_logprobs.svm import (
-    LINEAR_SVR,
-    SVR as SVR_PRESET,
-    SVR_NO_LINEAR,
-)
-from liger.tpot.specs import (
-    estimator as est,
-    wrapper as wrp,
-)
-from sklearn import metrics
-from sklearn.cluster import (
-    FeatureAgglomeration,
-)
-from sklearn.cross_decomposition import (
-    PLSRegression,
-)
-from sklearn.decomposition import (
-    FastICA,
-    PCA,
-    TruncatedSVD,
-)
-from sklearn.ensemble import (
-    BaggingRegressor,
-    HistGradientBoostingRegressor,
-)
-from sklearn.kernel_approximation import (
-    Nystroem,
-    RBFSampler,
-)
-from sklearn.kernel_ridge import (
-    KernelRidge,
-)
-from sklearn.linear_model import (
-    BayesianRidge,
-    ElasticNet,
-    Lasso,
-    LassoLars,
-    RidgeCV,
-)
-from sklearn.neighbors import (
-    KNeighborsRegressor,
-)
-from sklearn.neural_network import (
-    MLPRegressor,
-)
+from liger.sklearn import LgPassthrough
+from sklearn.cluster import FeatureAgglomeration
+from sklearn.decomposition import FastICA, PCA, TruncatedSVD
+from sklearn.kernel_approximation import Nystroem, RBFSampler
 from sklearn.preprocessing import (
     Binarizer,
     MaxAbsScaler,
@@ -112,11 +78,6 @@ from sklearn.preprocessing import (
     RobustScaler,
     StandardScaler,
 )
-from sklearn.svm import (
-    LinearSVR,
-    SVR,
-)
-from tpot.search_spaces import pipelines as pl
 
 
 OUTPUT_DIR = "outputs/e06_0"

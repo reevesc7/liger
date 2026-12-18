@@ -4,64 +4,25 @@ from typing import Any
 
 from liger import loaders, pathers, tpot as lgtpot
 from liger.context import Context
-from liger.sklearn import LgPassthrough
-from liger.tpot.presets.embeddings_logprobs.cluster import (
-    FEATURE_AGGLOMERATION,
-)
-from liger.tpot.presets.embeddings_logprobs.decomposition import (
-    FAST_ICA,
-    PCA as PCA_PRESET,
-    TRUNCATED_SVD,
-)
-from liger.tpot.presets.embeddings_logprobs.ensemble import (
-    BAGGING_REGRESSOR as BAG,
-)
-from liger.tpot.presets.embeddings_logprobs.kernel_approximation import (
-    NYSTROEM,
-    RBF_SAMPLER,
-)
-from liger.tpot.presets.embeddings_logprobs.linear_model import (
-    BAYESIAN_RIDGE,
-    ELASTIC_NET,
-    LASSO,
-    LASSO_LARS,
-    RIDGE_CV,
-)
-from liger.tpot.presets.embeddings_logprobs.neighbors import (
-    K_NEIGHBORS_REGRESSOR as KNN,
-)
-from liger.tpot.presets.embeddings_logprobs.passthrough import (
-    PASSTHROUGH,
-)
-from liger.tpot.presets.embeddings_logprobs.preprocessing import (
-    BINARIZER,
-    MAX_ABS_SCALER,
-    MIN_MAX_SCALER,
-    NORMALIZER,
-    POWER_TRANSFORMER,
-    QUANTILE_TRANSFORMER,
-    ROBUST_SCALER,
-    STANDARD_SCALER,
-)
 from liger.tpot.specs import (
     estimator as est,
     wrapper as wrp,
 )
 from sklearn import metrics
-from sklearn.cluster import (
-    FeatureAgglomeration,
-)
-from sklearn.decomposition import (
-    FastICA,
-    PCA,
-    TruncatedSVD,
+from tpot.search_spaces import pipelines as pl
+
+# Regressors
+from liger.tpot.presets.embeddings_logprobs import (
+    BAGGING_REGRESSOR as BAG,
+    BAYESIAN_RIDGE,
+    ELASTIC_NET,
+    LASSO,
+    LASSO_LARS,
+    RIDGE_CV,
+    K_NEIGHBORS_REGRESSOR as KNN,
 )
 from sklearn.ensemble import (
     BaggingRegressor,
-)
-from sklearn.kernel_approximation import (
-    Nystroem,
-    RBFSampler,
 )
 from sklearn.linear_model import (
     BayesianRidge,
@@ -73,6 +34,38 @@ from sklearn.linear_model import (
 from sklearn.neighbors import (
     KNeighborsRegressor,
 )
+
+# Transformers
+from liger.tpot.presets.embeddings_logprobs import (
+    FEATURE_AGGLOMERATION,
+    FAST_ICA,
+    PCA as PCA_PRESET,
+    TRUNCATED_SVD,
+    NYSTROEM,
+    RBF_SAMPLER,
+    PASSTHROUGH,
+    BINARIZER,
+    MAX_ABS_SCALER,
+    MIN_MAX_SCALER,
+    NORMALIZER,
+    POWER_TRANSFORMER,
+    QUANTILE_TRANSFORMER,
+    ROBUST_SCALER,
+    STANDARD_SCALER,
+)
+from liger.sklearn import LgPassthrough
+from sklearn.cluster import (
+    FeatureAgglomeration,
+)
+from sklearn.decomposition import (
+    FastICA,
+    PCA,
+    TruncatedSVD,
+)
+from sklearn.kernel_approximation import (
+    Nystroem,
+    RBFSampler,
+)
 from sklearn.preprocessing import (
     Binarizer,
     MaxAbsScaler,
@@ -83,7 +76,6 @@ from sklearn.preprocessing import (
     RobustScaler,
     StandardScaler,
 )
-from tpot.search_spaces import pipelines as pl
 
 
 OUTPUT_DIR = "example_outputs"
