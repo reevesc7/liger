@@ -48,24 +48,22 @@ def init_digraph(
 
 
 def register() -> None:
-    @cfg.to_config.register(
-        BaseEstimator
-            | BaggingRegressor
-            | SearchSpace
-            | GraphPipeline
-            | TPOTManager
-            | Objective
-            | InverseObjectives
-            | DatasetParams
-            | EvolutionParams
-            | EvalParams
-            | EndParams
-            | RuntimeParams
-    )
-    def _(obj) -> Config:
+    @cfg.to_config.register
+    def _(obj: (BaseEstimator
+        | BaggingRegressor
+        | SearchSpace
+        | GraphPipeline
+        | TPOTManager
+        | Objective
+        | InverseObjectives
+        | DatasetParams
+        | EvolutionParams
+        | EvalParams
+        | EndParams
+        | RuntimeParams)) -> Config:
         return cfg.instance_init_args_to_config(obj)
 
-    @cfg.to_config.register(_Scorer)
+    @cfg.to_config.register
     def _(obj: _Scorer) -> Config:
         return cfg.instance_to_config(
             type(obj),
@@ -75,14 +73,14 @@ def register() -> None:
             response_method=obj._response_method,
         )
 
-    @cfg.to_config.register(ConfigurationSpace)
+    @cfg.to_config.register
     def _(obj: ConfigurationSpace) -> Config:
         return cfg.instance_to_config(
             obj.from_serialized_dict,
             d=obj.to_serialized_dict(),
         )
 
-    @cfg.to_config.register(DiGraph)
+    @cfg.to_config.register
     def _(obj: DiGraph) -> Config:
         return cfg.instance_to_config(
             init_digraph,
