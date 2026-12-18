@@ -22,7 +22,6 @@ from functools import cached_property, partial
 from pathlib import Path
 import pandas as pd
 from tpot import Population
-from liger import config as cfg
 from liger.context import Context
 from liger import tpot
 from . import _io
