@@ -46,6 +46,7 @@ class FeatureAgglomerationSpec(Spec):
     })
 
     n_clusters: Field | int | None = DEFAULT
+    # NOTE: If `linkage == "ward"`, must be in {"euclidean", "l2"}; default "euclidean"
     metric: Field | str | Callable = DEFAULT
     memory: Field | str | MemoryLike | None = DEFAULT
     connectivity: (

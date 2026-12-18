@@ -54,4 +54,4 @@ ROBUST_SCALER = specs.RobustScalerSpec(
     quantile_range=(searched_f(0.001, 0.3), searched_f(0.7, 0.999)),
 )
 
-STANDARD_SCALER = specs.StandarScalerSpec()
+STANDARD_SCALER = specs.StandardScalerSpec()

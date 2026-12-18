@@ -101,7 +101,7 @@ class RobustScalerSpec(Spec):
 
 
 @dataclass(frozen=True, kw_only=True)
-class StandarScalerSpec(Spec):
+class StandardScalerSpec(Spec):
     copy: Field | bool = DEFAULT
     with_mean: Field | bool = DEFAULT
     with_std: Field | bool = DEFAULT
