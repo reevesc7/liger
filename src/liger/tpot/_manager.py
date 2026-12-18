@@ -32,12 +32,11 @@ from . import _params as _p, data, paths
 # /// --- Prevents TPOTEstimator from causing pyright lag --- \\\
 if TYPE_CHECKING:
     class TPOTEstimator:
+        rng: np.random.Generator
+        evaluated_individuals: pd.DataFrame | Any
+        fitted_pipeline_: Any
         def __init__(self, *args: Any, **kwargs: Any) -> None: ...
         def fit(self, _X: Any, _y: Any) -> Self: ...
-        @property
-        def evaluated_individuals(self) -> pd.DataFrame | Any: ...
-        @property
-        def fitted_pipeline_(self) -> Any: ...
 else:
     from tpot import TPOTEstimator
 # \\\ ------------------------------------------------------- ///
@@ -291,7 +290,7 @@ class TPOTManager:
     def _init_tpot(self) -> TPOTEstimator:
         if self._search_space is None:
             self._search_space = self._init_search_space()
-        return TPOTEstimator(
+        tpot =  TPOTEstimator(
             search_space=self._search_space,
             classification=self.classification,
             cv=self.eval_params.cv,
@@ -310,6 +309,14 @@ class TPOTManager:
             stepwise_steps=None,
             warm_start=True,
         )
+        self._log("Loading RNG state", logging.DEBUG)
+        try:
+            rng = data.load_rng_state(self.output_dir_)
+        except FileNotFoundError:
+            self._log("Did not find RNG state file", logging.DEBUG)
+            return tpot
+        tpot.rng = rng
+        return tpot
 
     def run_segment(self) -> None:
         self._init_state()
@@ -330,6 +337,8 @@ class TPOTManager:
                 f"{pd.DataFrame.__name__!r} but was type {type(indivs).__name__!r}")
         self._log("Dumping individuals", logging.DEBUG)
         data.dump_indivs(indivs, self.output_dir_)
+        self._log("Dumping RNG state", logging.DEBUG)
+        data.dump_rng_state(self._tpot.rng, self.output_dir_)
         self._is_complete = self.indivs_is_complete(indivs)
         if not self._is_complete:
             self._log("End of segment; Run incomplete\n")

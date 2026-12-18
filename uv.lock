@@ -809,7 +809,7 @@ requires-dist = [
     { name = "openai", marker = "extra == 'embedding'", specifier = ">=1.61.1,<4.0.0" },
     { name = "openai", marker = "extra == 'surveying'", specifier = ">=1.61.1,<4.0.0" },
     { name = "pandas", marker = "python_full_version < '3.15'", specifier = ">=2.3.3,<4.0.0" },
-    { name = "scikit-learn", marker = "python_full_version < '3.15'", specifier = ">=1.7.2,<1.10.0" },
+    { name = "scikit-learn", marker = "python_full_version < '3.15'", specifier = ">=1.8.0,<1.10.0" },
     { name = "scipy", marker = "python_full_version < '3.15'", specifier = ">=1.16.3,<2.0.0" },
     { name = "sentence-transformers", marker = "extra == 'all'", specifier = ">=3.4.1,<7.0.0" },
     { name = "sentence-transformers", marker = "extra == 'embedding'", specifier = ">=3.4.1,<7.0.0" },

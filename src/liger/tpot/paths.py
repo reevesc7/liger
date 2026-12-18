@@ -25,6 +25,7 @@ SLURM_OUT = "slurm-%j.out"
 POP = "population.pkl"
 INDIVS = "individuals.csv"
 INSTANCES = "instances.json"
+RNG_STATE = "rng_state.json"
 
 
 def path(checkpoint_dir: str | Path, path: str | Path) -> Path:
@@ -57,3 +58,7 @@ def indivs_path(checkpoint_dir: str | Path) -> Path:
 
 def instances_path(checkpoint_dir: str | Path) -> Path:
     return path(checkpoint_dir, INSTANCES)
+
+
+def rng_state_path(checkpoint_dir: str | Path) -> Path:
+    return path(checkpoint_dir, RNG_STATE)

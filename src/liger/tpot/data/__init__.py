@@ -15,7 +15,15 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from ._io import load_build, load_pop, dump_pop, load_indivs, dump_indivs
+from ._io import (
+    load_build,
+    load_pop,
+    dump_pop,
+    load_indivs,
+    dump_indivs,
+    load_rng_state,
+    dump_rng_state,
+)
 from ._parse import parse_slurm_options, parse_pop, parse_indivs
 from ._process import (
     ScoreValuation,
@@ -35,6 +43,8 @@ __all__ = [
     "dump_pop",
     "load_indivs",
     "dump_indivs",
+    "load_rng_state",
+    "dump_rng_state",
     "parse_slurm_options",
     "parse_pop",
     "parse_indivs",
