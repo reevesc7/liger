@@ -23,8 +23,11 @@ import json
 import sys
 from typing import Callable
 import dill
+
+import numpy as np
 import pandas as pd
 from tpot import Population
+
 from liger import config as cfg
 from liger.tpot import paths
 from ._schema import IndivCol
@@ -77,3 +80,19 @@ def dump_indivs(indivs: pd.DataFrame, checkpoint_dir: str | Path) -> None:
     ).to_csv(paths.indivs_path(checkpoint_dir))
     instances = cfg.to_config(indivs[IndivCol.INSTANCE])
     json.dump(instances, paths.instances_path(checkpoint_dir).open("w"), indent=4)
+
+
+def load_rng_state(checkpoint_dir: str | Path) -> np.random.Generator:
+    rng_state = json.load(paths.rng_state_path(checkpoint_dir).open())
+    generator_cls = getattr(np.random, rng_state["bit_generator"])
+    rng = np.random.Generator(generator_cls())
+    rng.bit_generator.state = rng_state
+    return rng
+
+
+def dump_rng_state(rng: np.random.Generator, checkpoint_dir: str | Path) -> None:
+    json.dump(
+        rng.bit_generator.state,
+        paths.rng_state_path(checkpoint_dir).open("w"),
+        indent=4,
+    )
