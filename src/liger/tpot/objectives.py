@@ -15,7 +15,10 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-from typing import Any
+from functools import singledispatch, wraps
+import inspect
+from typing import Callable
+
 from sklearn import (
     cross_decomposition,
     ensemble,
@@ -24,43 +27,73 @@ from sklearn import (
     multioutput,
     pipeline,
 )
+from sklearn.base import BaseEstimator
 from tpot import GraphPipeline
 from tpot.objectives import complexity
 
 
-LINEAR = (
-    cross_decomposition.PLSRegression,
-    linear_model.BayesianRidge,
-)
-WRAPPER = (
-    ensemble.AdaBoostRegressor,
-    ensemble.AdaBoostClassifier,
-    ensemble.BaggingRegressor,
-    ensemble.BaggingClassifier,
-    multioutput.MultiOutputRegressor,
-    multioutput.MultiOutputClassifier,
-)
+LinearEst = (cross_decomposition.PLSRegression
+    | linear_model.BayesianRidge)
+WrapperEst = (ensemble.AdaBoostClassifier
+    | ensemble.AdaBoostRegressor
+    | ensemble.BaggingClassifier
+    | ensemble.BaggingRegressor
+    | multioutput.MultiOutputClassifier
+    | multioutput.MultiOutputRegressor)
 
 
-def score_complexity(est: Any, _X: Any = None, _y: Any = None) -> int:
-    if isinstance(est, LINEAR):
-        n_params = int(complexity._count_nonzero_coefficients_and_intercept(est))
-    elif isinstance(est, WRAPPER):
-        n_params = sum(score_complexity(estimator) for estimator in est.estimators_)
-    elif isinstance(est, kernel_ridge.KernelRidge):
-        n_params = est.dual_coef_.size
-    elif isinstance(est, pipeline.FeatureUnion):
-        n_params = sum(
-            score_complexity(estimator)
-            for _, estimator in est.transformer_list
-        )
-    elif isinstance(est, pipeline.Pipeline):
-        n_params = sum(score_complexity(estimator) for _, estimator in est.steps)
-    elif isinstance(est, GraphPipeline):
-        n_params = sum(
-            score_complexity(node["instance"])
-            for node in est.graph.nodes.values()
-        )
-    else:
-        n_params = int(complexity.calculate_model_complexity(est))
-    return n_params
+def scorer_no_X_y_dispatch[_T](func: Callable[..., _T]):
+    dispatcher = singledispatch(func)
+    @wraps(dispatcher)
+    def wrapper(arg, _X = None, _y = None, /, *_, **__):
+        return dispatcher(arg)
+    setattr(wrapper, "__signature__", inspect.signature(wrapper, follow_wrapped=False))
+    return wrapper
+
+
+def _is_unaccounted_for(est: BaseEstimator) -> bool:
+    return (
+        (complexity.is_classifier(est) or complexity.is_regressor(est))
+        and type(est) not in complexity.complexity_objective_per_estimator
+    )
+
+
+@scorer_no_X_y_dispatch
+def score_complexity(est: BaseEstimator) -> int:
+    if _is_unaccounted_for(est):
+        assert hasattr(score_complexity, "__qualname__")
+        raise TypeError(f"No {score_complexity.__qualname__!r} logic registered for "
+            f"type '{type(est).__module__}.{type(est).__name__}'. "
+            f"Type can be registered with\n'@{score_complexity.__qualname__}"
+            f".register\ndef _(est: {type(est).__name__}) -> int: ...'")
+    return int(complexity.calculate_model_complexity(est))
+
+
+@score_complexity.register
+def _(est: LinearEst) -> int:
+    return int(complexity._count_nonzero_coefficients_and_intercept(est))
+
+
+@score_complexity.register
+def _(est: WrapperEst) -> int:
+    return sum(score_complexity(estimator) for estimator in est.estimators_)
+
+
+@score_complexity.register
+def _(est: kernel_ridge.KernelRidge) -> int:
+    return est.dual_coef_.size
+
+
+@score_complexity.register
+def _(est: pipeline.FeatureUnion) -> int:
+    return sum(score_complexity(estimator) for _, estimator in est.transformer_list)
+
+
+@score_complexity.register
+def _(est: pipeline.Pipeline) -> int:
+    return sum(score_complexity(estimator) for _, estimator in est.steps)
+
+
+@score_complexity.register
+def _(est: GraphPipeline) -> int:
+    return sum(score_complexity(node["instance"]) for node in est.graph.nodes.values())
