@@ -7,7 +7,7 @@ import numpy as np
 from numpy.typing import ArrayLike
 from matplotlib.figure import Figure
 from liger import plotting as pl
-from liger import dataset as ds
+from liger import loaders as ld
 from liger import transforms as ts
 
 
@@ -35,7 +35,7 @@ def load_dataset(cfg: Config) -> pd.DataFrame:
     columns = r"^logprob"
     strip = "response_logprob_"
     temp = cfg.softmax_temperature
-    return ds.multi_data_from_csv(cfg.dataset_file, (
+    return ld.multi_data_from_csv(cfg.dataset_file, (
         {
             "columns": columns,
             "transformer": lambda d: ts.apply_softmax(d, temp, strip),
