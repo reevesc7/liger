@@ -35,9 +35,10 @@ def _attr_path(obj: Any) -> str:
 
 @singledispatch
 def to_config(obj: Any) -> Config:
+    assert hasattr(to_config, "__qualname__")
     raise TypeError(f"No {Config.__name__!r} encoder registered for "
         f"type '{type(obj).__module__}.{type(obj).__name__}'. "
-        f"Type can be registered with '@{_attr_path(to_config)}"
+        f"Type can be registered with '@{to_config.__qualname__}"
         f".register({type(obj).__name__})'")
 
 
@@ -72,13 +73,14 @@ def _(obj: Mapping) -> dict[str, Config]:
     return {str(key): to_config(value) for key, value in obj.items()}
 
 
-@to_config.register
+@to_config.register(Callable)
 def _(obj: Callable) -> dict[str, Config]:
     if hasattr(obj, "__qualname__"):
         return {ConfigTag.OBJECT: _attr_path(obj)}
+    assert hasattr(to_config, "__qualname__")
     raise TypeError(f"No {Config!r} encoder registered for callable instance of"
         f"type '{type(obj).__module__}.{type(obj).__name__}'. "
-        f"Type can be registered with '@{to_config.__module__}.{to_config.__qualname__}"
+        f"Type can be registered with '@{to_config.__qualname__}"
         f".register({type(obj).__name__})'")
 
 
